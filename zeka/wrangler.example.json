@@ -1,0 +1,7 @@
+{
+ "name":"muhit-zeka",
+ "main":"src/api.mjs",
+ "compatibility_date":"2026-04-01",
+ "workers_dev":true,
+ "d1_databases":[{"binding":"DB","database_name":"muhit-zeka-db","database_id":"D1_ID_BURAYA"}]
+}
