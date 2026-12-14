@@ -1,1 +1,30 @@
-<!doctype html><html lang="tr"><meta charset="utf-8"><title>Muhit Web</title><body></body></html>
+<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="../isaret.svg"><title>MUHİT • Konum analiz asistanı</title>
+<link rel="stylesheet" href="leaflet.css"><link rel="stylesheet" href="app.css">
+<header><nav><a id="home" href="../"><img src="../isaret.svg" width="32" alt=""> MUHİT</a><a href="#start">Analiz</a><a href="#finance">Simülasyon</a></nav></header>
+<main id="start">
+<div class="hero"><small>MUHİT-TİN &nbsp; / &nbsp; KONUM ANALİZ ASİSTANI</small>
+<h1>Bugün hangi fırsatı<br><em>keşfedelim?</em></h1>
+<p>İş fikrini veya yaşam tercihlerini anlat. Sana uygun bölgeleri birlikte keşfedelim.</p></div>
+<form id="search" class="panel">
+<div class="tabs"><button type="button" data-mode="entrepreneur">Girişimci</button><button type="button" data-mode="family">Aile ve yaşam</button><button type="button" data-mode="compare">Sektör karşılaştır</button></div>
+<div class="grid"><label>Araştırılacak il<select id="city" required></select></label><label>Analiz yarıçapı<select id="radius"><option value="400">400 m</option><option value="800" selected>800 m</option><option value="1500">1.500 m</option></select></label></div>
+<div id="pair" class="grid" hidden><label>İlk sektör<select id="a"></select></label><label>İkinci sektör<select id="b"></select></label></div>
+<label id="ask">Ne araştırmak istiyorsun?<textarea id="query" maxlength="600" rows="3" required></textarea></label>
+<div class="chips" id="examples"></div>
+<div class="row"><small>Şehir, filtreler ve metin MUHİT servisine iletilir. Kişisel bilgi yazma.</small><button class="primary" id="send">Analiz et ↗</button></div>
+</form>
+<div id="notice" role="status"></div><div id="results"></div>
+<section id="finance" class="panel">
+<small>FİNANSAL SİMÜLASYON</small><h2>Gider ve satış senaryoları</h2>
+<p>Aylık sabit giderlerine kira, personel ve faturaları dahil et. Ürün başına katkı için satış fiyatından değişken maliyeti çıkar.</p>
+<form id="calc"><div class="grid">
+<label>Aylık sabit gider (₺)<input name="fixed" type="number" min="0.01" step="0.01" required></label>
+<label>Ürün başına katkı (₺)<input name="margin" type="number" min="0.01" step="0.01" required></label>
+<label>Aylık çalışma günü<input name="days" type="number" min="1" max="31" required></label>
+<label>Tahmini günlük sipariş<input name="sales" type="number" min="1" required></label>
+</div><div class="row"><button type="button" id="example">Örnek değerleri doldur</button><button type="reset">Temizle</button><button type="submit" class="primary">Simülasyonu çalıştır</button></div></form>
+<p id="calcStatus" role="status"></p><div id="numbers"></div>
+<details><summary>Nasıl hesaplandı?</summary>Günlük başa baş satış adedi = Aylık sabit gider ÷ (Ürün başına katkı × Çalışma günü). Sonuç tam siparişe yukarı yuvarlanır. Senaryolar tahminidir, kâr garantisi sunmaz.</details></section>
+<footer><a href="ilceler.html">Çevrimdışı ilçe ve maliyet karşılaştırması →</a> <a href="#start">Başa dön ↑</a></footer>
+</main><script src="iller.js"></script><script src="sectors.js"></script><script src="leaflet.js"></script><script src="app.js"></script></html>
