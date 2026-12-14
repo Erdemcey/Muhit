@@ -5,6 +5,7 @@ import '../theme/app_colors.dart';
 import '../theme/app_text_styles.dart';
 import '../services/muhit_api.dart';
 import '../widgets/area_card.dart';
+import '../widgets/competitor_map.dart';
 
 class ChatScreen extends StatefulWidget {
   const ChatScreen({super.key});
@@ -436,6 +437,22 @@ class _ChatScreenState extends State<ChatScreen> {
           final isUser = message['isUser'] == true;
 
           final data = message['data'];
+          final competitors = data is Map && data['competitors'] is List
+              ? (data['competitors'] as List)
+                    .whereType<Map<String, dynamic>>()
+                    .toList()
+              : <Map<String, dynamic>>[];
+
+          final properties = data is Map && data['properties'] is List
+              ? (data['properties'] as List)
+                    .whereType<Map<String, dynamic>>()
+                    .toList()
+              : <Map<String, dynamic>>[];
+
+          final selectedIndex = message['selectedIndex'] as int? ?? 0;
+
+          final mapKey =
+              message.putIfAbsent('mapKey', () => GlobalKey()) as GlobalKey;
 
           final locations =
               data is Map && data['status'] == 'ok' && data['locations'] is List
@@ -520,9 +537,92 @@ class _ChatScreenState extends State<ChatScreen> {
 
                 const SizedBox(height: 16),
 
+                // İnteraktif analiz haritası
+                CompetitorMap(
+                  key: mapKey,
+                  locations: locations,
+                  competitors: competitors,
+                  properties: properties,
+                  selectedIndex: selectedIndex,
+                  onLocationSelected: (index) {
+                    setState(() {
+                      message['selectedIndex'] = index;
+                    });
+                  },
+                ),
+
+                const SizedBox(height: 16),
+
+                // Seçilen bölge bilgisi
+                Container(
+                  width: double.infinity,
+                  padding: const EdgeInsets.all(14),
+                  decoration: BoxDecoration(
+                    color: AppColors.primarySubtle,
+                    borderRadius: BorderRadius.circular(14),
+                    border: Border.all(color: AppColors.primary, width: 1),
+                  ),
+                  child: Row(
+                    children: [
+                      const Icon(
+                        LucideIcons.mapPin,
+                        color: AppColors.primary,
+                        size: 22,
+                      ),
+
+                      const SizedBox(width: 10),
+
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              'Haritada seçilen bölge',
+                              style: AppTextStyles.helper,
+                            ),
+
+                            const SizedBox(height: 4),
+
+                            Text(
+                              locations[selectedIndex]['name']?.toString() ??
+                                  'Bölge belirtilmedi',
+                              style: AppTextStyles.cardTitle.copyWith(
+                                color: AppColors.primary,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+
+                const SizedBox(height: 16),
+                // Gerçek bölge kartları
                 // Gerçek bölge kartları
                 ...locations.asMap().entries.map(
-                  (entry) => AreaCard(location: entry.value, index: entry.key),
+                  (entry) => AreaCard(
+                    location: entry.value,
+                    index: entry.key,
+                    onMapPressed: () {
+                      setState(() {
+                        message['selectedIndex'] = entry.key;
+                      });
+
+                      WidgetsBinding.instance.addPostFrameCallback((_) {
+                        final mapContext = mapKey.currentContext;
+
+                        if (mapContext != null && mapContext.mounted) {
+                          Scrollable.ensureVisible(
+                            mapContext,
+                            duration: const Duration(milliseconds: 400),
+                            curve: Curves.easeInOut,
+                            alignment: 0.1,
+                          );
+                        }
+                      });
+                    },
+                  ),
                 ),
 
                 // Bilgilendirme
