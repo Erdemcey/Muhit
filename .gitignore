@@ -1,0 +1,29 @@
+﻿# API keys and secrets
+.env
+.env.*
+!.env.example
+credentials.json
+service-account.json
+
+# Web and mobile
+node_modules/
+dist/
+build/
+.expo/
+.next/
+
+# Python and AI
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+
+# IDE and system
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
