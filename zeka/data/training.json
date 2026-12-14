@@ -1,0 +1,6 @@
+{
+ "stationery":["kırtasiye","fotokopi","çıktı","kırtasiye dükkanı","ders notu bastırmak","fotokopici","okul malzemeleri","kalem silgi","defter almak","renkli çıktı almak","belge yazdırma","kitap ciltleme","kağıt ataş dosya","yazıcıdan çıktı","proje baskısı","kırtasiyeci","çıktıcı","fotokopi merkezi"],
+ "cafe":["kahve","kafe","cafe","kahveci","çay bahçesi","latte","espresso","ders çalışılacak kafe","arkadaşlarla kahve","kapuçino","filtre kahve","kahve dükkanı","çay içmek","soğuk kahve","kafeterya","kahve molası","türk kahvesi","cappuccino"],
+ "pastry":["pasta","pastane","tatlı","pastacı","yaş pasta","baklava","kuru pasta","doğum günü pastası","sütlü tatlı","kurabiye","ekler","dilim pasta","tatlıcı","pastaneci","şerbetli tatlı","künefe","patiseri","cheesecake"],
+ "other":["otobüs","eczane","durak","oyun parkı","spor salonu","market","sokak lambası","yol bozuk","ulaşım","hastane","internet altyapısı","trafik","manav","okul servisi","otopark","sinema","taksi","banka"]
+}
