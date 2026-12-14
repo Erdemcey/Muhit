@@ -7,6 +7,7 @@ import '../services/muhit_api.dart';
 import '../widgets/area_card.dart';
 import '../widgets/competitor_map.dart';
 import '../widgets/property_card.dart';
+import '../widgets/comparison_card.dart';
 
 class ChatScreen extends StatefulWidget {
   const ChatScreen({super.key});
@@ -483,6 +484,132 @@ class _ChatScreenState extends State<ChatScreen> {
     );
   }
 
+  // Analiz filtrelerini karşılaştırmak için düzenler.
+  String _normalizeFilter(dynamic value) {
+    if (value == null) return '';
+
+    if (value is List) {
+      final items =
+          value.map((item) => item.toString().trim().toLowerCase()).toList()
+            ..sort();
+
+      return items.join('|');
+    }
+
+    if (value is num) {
+      return value.toDouble().toString();
+    }
+
+    return value.toString().trim().toLowerCase();
+  }
+
+  // Karşılaştırılabilir önceki analizi bulur.
+  Map<String, dynamic>? _findPreviousAnalysis(
+    Map<String, dynamic> currentMessage,
+  ) {
+    final currentData = currentMessage['data'];
+
+    if (currentData is! Map<String, dynamic>) {
+      return null;
+    }
+
+    if (currentData['status'] != 'ok') {
+      return null;
+    }
+
+    final currentIntent = currentData['intent'];
+
+    if (currentIntent is! Map) {
+      return null;
+    }
+
+    final currentLocations = currentData['locations'];
+
+    if (currentLocations is! List || currentLocations.isEmpty) {
+      return null;
+    }
+
+    final currentIndex = _messages.indexOf(currentMessage);
+
+    if (currentIndex <= 0) return null;
+
+    // Önceki mesajları sondan başa inceler.
+    for (int i = currentIndex - 1; i >= 0; i--) {
+      final previousMessage = _messages[i];
+
+      if (previousMessage['isUser'] == true) {
+        continue;
+      }
+
+      final previousData = previousMessage['data'];
+
+      if (previousData is! Map<String, dynamic>) {
+        continue;
+      }
+
+      if (previousData['status'] != 'ok') {
+        continue;
+      }
+
+      final previousIntent = previousData['intent'];
+
+      if (previousIntent is! Map) {
+        continue;
+      }
+
+      final previousLocations = previousData['locations'];
+
+      if (previousLocations is! List || previousLocations.isEmpty) {
+        continue;
+      }
+
+      final currentSector = _normalizeFilter(currentIntent['sector']);
+
+      final previousSector = _normalizeFilter(previousIntent['sector']);
+
+      // Aynı sektörleri karşılaştırma.
+      if (currentSector.isEmpty ||
+          previousSector.isEmpty ||
+          currentSector == previousSector) {
+        continue;
+      }
+
+      final currentCity = _normalizeFilter(
+        currentIntent['cityId'] ?? currentIntent['city'],
+      );
+
+      final previousCity = _normalizeFilter(
+        previousIntent['cityId'] ?? previousIntent['city'],
+      );
+
+      // Aynı şehir kontrolü.
+      if (currentCity.isEmpty || currentCity != previousCity) {
+        continue;
+      }
+
+      // Ortak filtrelerin kontrolü.
+      const filterFields = [
+        'district',
+        'budget',
+        'deal',
+        'minArea',
+        'focus',
+        'avoid',
+      ];
+
+      final sameFilters = filterFields.every((field) {
+        return _normalizeFilter(currentIntent[field]) ==
+            _normalizeFilter(previousIntent[field]);
+      });
+
+      if (!sameFilters) continue;
+
+      return previousData;
+    }
+
+    return null;
+  }
+
   // Sohbet mesajları
 
   Widget _buildChatMessages() {
@@ -494,6 +621,7 @@ class _ChatScreenState extends State<ChatScreen> {
           final isUser = message['isUser'] == true;
 
           final data = message['data'];
+          final previousAnalysis = _findPreviousAnalysis(message);
           final competitors = data is Map && data['competitors'] is List
               ? (data['competitors'] as List)
                     .whereType<Map<String, dynamic>>()
@@ -573,6 +701,18 @@ class _ChatScreenState extends State<ChatScreen> {
                   ),
                 ),
               ),
+
+              // OTOMATİK SEKTÖR KARŞILAŞTIRMASI
+              if (!isUser &&
+                  previousAnalysis != null &&
+                  data is Map<String, dynamic>) ...[
+                ComparisonCard(
+                  firstAnalysis: previousAnalysis,
+                  secondAnalysis: data,
+                ),
+
+                const SizedBox(height: 12),
+              ],
 
               // Backend analiz sonuçları
               if (!isUser && locations.isNotEmpty) ...[
