@@ -1,428 +1,302 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:url_launcher/url_launcher.dart';
-
-import '../theme/app_colors.dart';
-import '../theme/app_text_styles.dart';
 
 class PropertyCard extends StatelessWidget {
   final Map<String, dynamic> property;
 
   const PropertyCard({super.key, required this.property});
 
-  // Türkçe fiyat biçimlendirme
-  String _formatPrice(dynamic value) {
-    if (value == null) return 'Fiyat belirtilmedi';
-
-    final price = num.tryParse(value.toString());
-
-    if (price == null || !price.isFinite) {
-      return 'Fiyat belirtilmedi';
-    }
-
-    return NumberFormat.currency(
-      locale: 'tr_TR',
-      symbol: 'TL',
-      decimalDigits: 2,
-      customPattern: '#,##0.00 ¤',
-    ).format(price);
+  String _text(String key) {
+    return property[key]?.toString().trim() ?? '';
   }
 
-  // Metrekare biçimlendirme
-  String _formatArea(dynamic value) {
-    if (value == null) return 'Belirtilmedi';
-
-    final area = num.tryParse(value.toString());
-
-    if (area == null || !area.isFinite) {
-      return 'Belirtilmedi';
-    }
-
-    return '${NumberFormat('#,##0.##', 'tr_TR').format(area)} m²';
+  num? _number(String key) {
+    return num.tryParse(_text(key));
   }
 
-  // Tarih biçimlendirme
-  String _formatDate(dynamic value) {
-    if (value == null || value.toString().trim().isEmpty) {
-      return 'Belirtilmedi';
-    }
-
-    final date = DateTime.tryParse(value.toString());
-
-    if (date == null) return value.toString();
-
-    return DateFormat('dd.MM.yyyy').format(date);
+  String _money(num value) {
+    return "${NumberFormat('#,##0.##', 'tr_TR').format(value)} TL";
   }
 
-  // Fiyat birimi
-  String _formatUnit(dynamic value) {
-    final unit = value?.toString().trim() ?? '';
+  String _deadline() {
+    final raw = _text('expiresAt');
+    final date = DateTime.tryParse(raw);
 
-    switch (unit.toLowerCase()) {
-      case 'try/month':
-      case 'month':
-      case 'monthly':
-      case 'ay':
-      case 'aylık':
-      case 'tl/ay':
-      case 'tl / ay':
-        return '/ ay';
+    if (date == null) return '';
 
-      case 'year':
-      case 'yearly':
-      case 'yıl':
-      case 'yıllık':
-      case 'tl/yıl':
-        return '/ yıl';
-
-      case 'tl':
-      case 'try':
-      case '':
-        return '';
-
-      default:
-        return unit;
+    if (raw.length == 10) {
+      return DateFormat('dd.MM.yyyy').format(date);
     }
+
+    // Türkiye saati UTC+3
+    final tr = date.isUtc ? date.add(const Duration(hours: 3)) : date;
+
+    return "${DateFormat('dd.MM.yyyy • HH:mm').format(tr)} (TSİ)";
   }
 
-  // Güvenli ilan bağlantısı
-  Uri? _getUrl() {
-    final rawUrl = property['url']?.toString().trim();
+  Future<void> _open(BuildContext context) async {
+    final uri = Uri.tryParse(_text('url'));
 
-    if (rawUrl == null || rawUrl.isEmpty) {
-      return null;
-    }
-
-    final uri = Uri.tryParse(rawUrl);
-
-    if (uri == null ||
-        uri.host.isEmpty ||
-        !['http', 'https'].contains(uri.scheme)) {
-      return null;
-    }
-
-    return uri;
-  }
-
-  // İlanı cihazın tarayıcısında aç
-  Future<void> _openListing(BuildContext context, Uri uri) async {
     try {
-      final opened = await launchUrl(uri, mode: LaunchMode.externalApplication);
-
-      if (!opened && context.mounted) {
-        _showError(context);
+      if (uri != null &&
+          uri.host.isNotEmpty &&
+          (uri.scheme == 'https' || uri.scheme == 'http') &&
+          await launchUrl(uri, mode: LaunchMode.externalApplication)) {
+        return;
       }
     } catch (_) {
-      if (context.mounted) {
-        _showError(context);
-      }
-    }
-  }
-
-  void _showError(BuildContext context) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text('İlan bağlantısı açılamadı. Lütfen tekrar deneyin.'),
-        backgroundColor: AppColors.error,
-      ),
-    );
-  }
-
-  List<String> _getRisks() {
-    final risks = property['risks'];
-
-    if (risks is List) {
-      return risks
-          .whereType<String>()
-          .where((risk) => risk.trim().isNotEmpty)
-          .toList();
+      // Tarayıcı açılamazsa kullanıcıya bilgi ver.
     }
 
-    if (risks is String && risks.trim().isNotEmpty) {
-      return [risks];
-    }
+    if (!context.mounted) return;
 
-    return [];
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(const SnackBar(content: Text('İlan bağlantısı açılamadı.')));
   }
 
   @override
   Widget build(BuildContext context) {
-    final address = property['address']?.toString() ?? 'Adres belirtilmedi';
+    final primary = Theme.of(context).colorScheme.primary;
 
-    final source = property['source']?.toString() ?? 'Kaynak belirtilmedi';
+    final auction = _text('priceType') == 'auction_estimate';
 
-    final price = _formatPrice(property['priceTRY']);
+    final annual = _text('period') == 'year';
 
-    final area = _formatArea(property['areaM2']);
+    final monthly = _text('unit') == 'TRY/month';
 
-    final unit = _formatUnit(property['unit']);
+    final amount = _number('amountTRY');
+    final price = _number('priceTRY');
+    final area = _number('areaM2');
 
-    final expiresAt = _formatDate(property['expiresAt']);
+    final deadline = _deadline();
 
-    final isApproximate = property['match'] == 'approximate';
+    final address = [
+      _text('district'),
+      _text('address'),
+    ].where((s) => s.isNotEmpty).join(' · ');
 
-    final risks = _getRisks();
+    final approx =
+        _text('match') == 'approximate' || _text('precision') == 'street';
 
-    final url = _getUrl();
+    final raw = property['risks'];
 
-    return Container(
-      width: double.infinity,
-      margin: const EdgeInsets.only(bottom: 16),
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: AppColors.surface,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: AppColors.border),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          // Kart başlığı
-          Row(
-            children: [
-              Container(
-                width: 46,
-                height: 46,
-                decoration: BoxDecoration(
-                  color: AppColors.property.withValues(alpha: 0.10),
-                  borderRadius: BorderRadius.circular(14),
-                ),
-                child: const Icon(
-                  LucideIcons.building2,
-                  color: AppColors.property,
-                  size: 24,
-                ),
-              ),
+    final risks = raw is List
+        ? raw.whereType<String>().where((s) => s.trim().isNotEmpty).toList()
+        : <String>[];
 
-              const SizedBox(width: 12),
+    final kind = switch (_text('kind')) {
+      'shop' => 'İş yeri',
+      'home' => 'Konut',
+      _ => 'Taşınmaz',
+    };
 
-              Expanded(
-                child: Text('Taşınmaz ilanı', style: AppTextStyles.cardTitle),
-              ),
-            ],
-          ),
+    final cutoff = switch (_text('cutoffType')) {
+      'application' => 'Son başvuru',
+      'auction' => 'İhale tarihi',
+      _ => 'Son tarih',
+    };
 
-          const SizedBox(height: 16),
+    final label = auction ? 'İhale muhammen bedeli' : 'İlan bedeli';
 
-          // Adres bilgisi
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const Icon(
-                LucideIcons.mapPin,
-                size: 18,
-                color: AppColors.textSecondary,
-              ),
+    final period = annual ? 'yıl' : (_text('period') == 'month' ? 'ay' : '');
 
-              const SizedBox(width: 8),
+    final priceUnit = amount != null ? period : (monthly ? 'ay' : '');
 
-              Expanded(child: Text(address, style: AppTextStyles.body)),
-            ],
-          ),
+    final mainPrice = amount ?? price;
 
-          // Yaklaşık konum uyarısı
-          if (isApproximate) ...[
-            const SizedBox(height: 12),
+    Widget detail(IconData icon, String title, String value) {
+      return Padding(
+        padding: const EdgeInsets.only(top: 14),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Icon(icon, size: 19, color: primary),
 
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-              decoration: BoxDecoration(
-                color: AppColors.warningSubtle,
-                borderRadius: BorderRadius.circular(10),
-              ),
-              child: Row(
+            const SizedBox(width: 10),
+
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Icon(
-                    LucideIcons.info,
-                    size: 18,
-                    color: AppColors.warning,
-                  ),
+                  Text(title, style: Theme.of(context).textTheme.bodySmall),
 
-                  const SizedBox(width: 8),
+                  const SizedBox(height: 3),
 
-                  Expanded(
-                    child: Text(
-                      'Haritada yaklaşık konum gösterilmektedir.',
-                      style: AppTextStyles.helper.copyWith(
-                        color: AppColors.warning,
-                      ),
-                    ),
+                  Text(
+                    value,
+                    style: const TextStyle(fontWeight: FontWeight.w600),
                   ),
                 ],
               ),
             ),
           ],
+        ),
+      );
+    }
 
-          const SizedBox(height: 20),
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(18),
+        border: Border.all(color: const Color(0xFFE0E8EF)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          // İlan başlığı
+          Row(
+            children: [
+              const Icon(Icons.apartment_rounded, color: Color(0xFF7541D6)),
 
-          // Fiyat alanı
-          Container(
-            width: double.infinity,
-            padding: const EdgeInsets.all(16),
-            decoration: BoxDecoration(
-              color: AppColors.primarySubtle,
-              borderRadius: BorderRadius.circular(14),
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text('İlan bedeli', style: AppTextStyles.helper),
+              const SizedBox(width: 10),
 
-                const SizedBox(height: 6),
-
-                Wrap(
-                  spacing: 6,
-                  runSpacing: 4,
-                  crossAxisAlignment: WrapCrossAlignment.center,
-                  children: [
-                    Text(
-                      price,
-                      style: AppTextStyles.sectionTitle.copyWith(
-                        color: AppColors.primary,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-
-                    if (unit.isNotEmpty && price != 'Fiyat belirtilmedi')
-                      Text(unit, style: AppTextStyles.helper),
-                  ],
+              Expanded(
+                child: Text(
+                  auction ? '$kind ihalesi' : '$kind ilanı',
+                  style: Theme.of(context).textTheme.titleMedium,
                 ),
-              ],
+              ),
+            ],
+          ),
+
+          // Konum bilgisi
+          if (address.isNotEmpty)
+            detail(
+              Icons.place_outlined,
+              approx ? 'Yaklaşık adres' : 'Adres',
+              address,
             ),
-          ),
 
-          const SizedBox(height: 18),
+          if (approx)
+            const Padding(
+              padding: EdgeInsets.only(top: 6),
+              child: Text(
+                'Kapı konumu doğrulanmadı.',
+                style: TextStyle(color: Color(0xFFA14609), fontSize: 13),
+              ),
+            ),
 
-          // Metrekare
-          _buildInfoRow(
-            icon: LucideIcons.ruler,
-            label: 'Kullanım alanı',
-            value: area,
-          ),
-
-          const SizedBox(height: 16),
-
-          // Kaynak
-          _buildInfoRow(
-            icon: LucideIcons.landmark,
-            label: 'İlan kaynağı',
-            value: source,
-          ),
-
-          const SizedBox(height: 16),
-
-          // Son tarih
-          _buildInfoRow(
-            icon: LucideIcons.calendarDays,
-            label: 'Son tarih',
-            value: expiresAt,
-          ),
-
-          // Riskler
-          if (risks.isNotEmpty) ...[
-            const SizedBox(height: 20),
+          // Fiyat bilgileri
+          if (mainPrice != null) ...[
+            const SizedBox(height: 16),
 
             Container(
-              width: double.infinity,
               padding: const EdgeInsets.all(14),
               decoration: BoxDecoration(
-                color: AppColors.warningSubtle,
+                color: primary.withAlpha(18),
+                borderRadius: BorderRadius.circular(14),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(label),
+
+                  const SizedBox(height: 4),
+
+                  Text(
+                    _money(mainPrice) +
+                        (priceUnit.isEmpty ? '' : ' / $priceUnit'),
+                    style: TextStyle(
+                      fontSize: 21,
+                      fontWeight: FontWeight.w700,
+                      color: primary,
+                    ),
+                  ),
+
+                  // API aylık karşılığı zaten hesaplıyor.
+                  if (annual && amount != null && monthly && price != null) ...[
+                    const Divider(height: 20),
+
+                    const Text('Aylık karşılığı'),
+
+                    Text(
+                      _money(price),
+                      style: const TextStyle(
+                        fontSize: 17,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ],
+                ],
+              ),
+            ),
+          ],
+
+          // Başvuru tarihi ve saati
+          if (deadline.isNotEmpty)
+            detail(Icons.event_outlined, cutoff, deadline),
+
+          // Kullanım alanı
+          if (area != null)
+            detail(
+              Icons.straighten,
+              'Kullanım alanı',
+              "${NumberFormat('#,##0.##', 'tr_TR').format(area)} m²",
+            ),
+
+          // Resmî kaynak
+          if (_text('source').isNotEmpty)
+            detail(
+              Icons.account_balance_outlined,
+              'İlan kaynağı',
+              _text('source'),
+            ),
+
+          // Risk ve uyarılar
+          if (risks.isNotEmpty || auction) ...[
+            const SizedBox(height: 16),
+
+            Container(
+              padding: const EdgeInsets.all(12),
+              decoration: BoxDecoration(
+                color: const Color(0xFFFFF6ED),
                 borderRadius: BorderRadius.circular(12),
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Row(
-                    children: [
-                      const Icon(
-                        LucideIcons.triangleAlert,
-                        color: AppColors.risk,
-                        size: 18,
-                      ),
-
-                      const SizedBox(width: 8),
-
-                      Expanded(
-                        child: Text(
-                          'Dikkat edilmesi gerekenler',
-                          style: AppTextStyles.label.copyWith(
-                            color: AppColors.risk,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-
-                  const SizedBox(height: 8),
-
-                  ...risks.map(
-                    (risk) => Padding(
-                      padding: const EdgeInsets.only(bottom: 6),
-                      child: Text('• $risk', style: AppTextStyles.helper),
+                  const Text(
+                    'Dikkat edilmesi gerekenler',
+                    style: TextStyle(
+                      color: Color(0xFF974008),
+                      fontWeight: FontWeight.w600,
                     ),
                   ),
+
+                  if (auction && !risks.any((s) => s.contains('kesin fiyat')))
+                    const Text(
+                      '• Muhammen bedel tahminidir. '
+                      'Kesin tutar ihalede belirlenir.',
+                    ),
+
+                  for (final risk in risks)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 5),
+                      child: Text(
+                        '• $risk',
+                        style: const TextStyle(fontSize: 13),
+                      ),
+                    ),
                 ],
               ),
             ),
           ],
 
           // İlan bağlantısı
-          if (url != null) ...[
-            const SizedBox(height: 20),
+          if (_text('url').isNotEmpty) ...[
+            const SizedBox(height: 14),
 
-            SizedBox(
-              width: double.infinity,
-              child: ElevatedButton.icon(
-                onPressed: () => _openListing(context, url),
-                icon: const Icon(LucideIcons.externalLink, size: 20),
-                label: const Text('İlanı aç'),
-              ),
+            FilledButton.icon(
+              onPressed: () => _open(context),
+              icon: const Icon(Icons.open_in_new, size: 18),
+              label: const Text('İlanı aç'),
             ),
           ],
         ],
       ),
-    );
-  }
-
-  // Tekrar kullanılabilir bilgi satırı
-  Widget _buildInfoRow({
-    required IconData icon,
-    required String label,
-    required String value,
-  }) {
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Container(
-          width: 38,
-          height: 38,
-          decoration: BoxDecoration(
-            color: AppColors.background,
-            borderRadius: BorderRadius.circular(10),
-          ),
-          child: Icon(icon, size: 20, color: AppColors.primary),
-        ),
-
-        const SizedBox(width: 12),
-
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(label, style: AppTextStyles.helper),
-
-              const SizedBox(height: 4),
-
-              Text(
-                value,
-                style: AppTextStyles.body.copyWith(fontWeight: FontWeight.w600),
-              ),
-            ],
-          ),
-        ),
-      ],
     );
   }
 }
