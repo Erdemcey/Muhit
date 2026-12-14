@@ -1,0 +1,16 @@
+[
+  {
+    "id": "TEST_ONLY_NOT_A_LISTING",
+    "city": 24,
+    "district": "Merkez",
+    "kind": "shop",
+    "deal": "rent",
+    "period": "month",
+    "amountTRY": 17500,
+    "areaM2": 85,
+    "lat": 39.749,
+    "lon": 39.49,
+    "precision": "district",
+    "expiresAt": "2027-01-01T00:00:00+03:00"
+  }
+]

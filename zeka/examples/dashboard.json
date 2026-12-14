@@ -1,0 +1,429 @@
+{
+  "meta": {
+    "version": "1.0",
+    "city": "Erzincan",
+    "radiusM": 800,
+    "source": "© OpenStreetMap contributors",
+    "license": "ODbL 1.0",
+    "sourceUrl": "https://www.openstreetmap.org/copyright",
+    "importedAt": "2026-12-14T09:05:26.427Z",
+    "uniquePoints": 100,
+    "warning": "Harita kayıtları eksik olabilir. Puan satış veya kâr olasılığı değildir. Bölgeler kesişebilir. Mesafeler kuş uçuşudur."
+  },
+  "category": "cafe",
+  "extra": 0,
+  "items": [
+    {
+      "zone": 2,
+      "name": "Başbağlar",
+      "lat": 39.75796,
+      "lon": 39.50278,
+      "category": "cafe",
+      "coverage": "limited",
+      "score": 32,
+      "currentScore": 32,
+      "oneMoreScore": 26,
+      "extra": 0,
+      "competitors": 1,
+      "schools": 2,
+      "universityPresent": true,
+      "schoolWeight": 1.557,
+      "campusWeight": 0.769,
+      "demandIndex": 0.501,
+      "reports": 0,
+      "reportBonus": 0,
+      "reasons": [
+        "2 okul kaydı",
+        "Üniversite kaydı var",
+        "1 rakip kaydı",
+        "0 bildirim (+0 puan)"
+      ],
+      "warnings": []
+    },
+    {
+      "zone": 4,
+      "name": "Barbaros",
+      "lat": 39.75232,
+      "lon": 39.50274,
+      "category": "cafe",
+      "coverage": "limited",
+      "score": 29,
+      "currentScore": 29,
+      "oneMoreScore": 23,
+      "extra": 0,
+      "competitors": 1,
+      "schools": 4,
+      "universityPresent": true,
+      "schoolWeight": 2.456,
+      "campusWeight": 0.531,
+      "demandIndex": 0.461,
+      "reports": 0,
+      "reportBonus": 0,
+      "reasons": [
+        "4 okul kaydı",
+        "Üniversite kaydı var",
+        "1 rakip kaydı",
+        "0 bildirim (+0 puan)"
+      ],
+      "warnings": []
+    },
+    {
+      "zone": 3,
+      "name": "Cumhuriyet",
+      "lat": 39.75444,
+      "lon": 39.49586,
+      "category": "cafe",
+      "coverage": "limited",
+      "score": 19,
+      "currentScore": 19,
+      "oneMoreScore": 15,
+      "extra": 0,
+      "competitors": 1,
+      "schools": 5,
+      "universityPresent": false,
+      "schoolWeight": 3.601,
+      "campusWeight": 0,
+      "demandIndex": 0.302,
+      "reports": 0,
+      "reportBonus": 0,
+      "reasons": [
+        "5 okul kaydı",
+        "Üniversite kaydı bulunamadı",
+        "1 rakip kaydı",
+        "0 bildirim (+0 puan)"
+      ],
+      "warnings": []
+    },
+    {
+      "zone": 1,
+      "name": "Erzincan Merkez",
+      "lat": 39.74676,
+      "lon": 39.49103,
+      "category": "cafe",
+      "coverage": "mapped",
+      "score": 15,
+      "currentScore": 15,
+      "oneMoreScore": 12,
+      "extra": 0,
+      "competitors": 1,
+      "schools": 4,
+      "universityPresent": false,
+      "schoolWeight": 2.669,
+      "campusWeight": 0,
+      "demandIndex": 0.234,
+      "reports": 0,
+      "reportBonus": 0,
+      "reasons": [
+        "4 okul kaydı",
+        "Üniversite kaydı bulunamadı",
+        "1 rakip kaydı",
+        "0 bildirim (+0 puan)"
+      ],
+      "warnings": []
+    },
+    {
+      "zone": 0,
+      "name": "Yalnızbağ Kampüsü",
+      "lat": 39.80645,
+      "lon": 39.37793,
+      "category": "cafe",
+      "coverage": "insufficient",
+      "score": null,
+      "currentScore": null,
+      "oneMoreScore": null,
+      "extra": 0,
+      "competitors": 0,
+      "schools": 0,
+      "universityPresent": true,
+      "schoolWeight": 0,
+      "campusWeight": 0.906,
+      "demandIndex": 0.47,
+      "reports": 0,
+      "reportBonus": 0,
+      "reasons": [
+        "0 okul kaydı",
+        "Üniversite kaydı var",
+        "0 rakip kaydı",
+        "0 bildirim (+0 puan)"
+      ],
+      "warnings": [
+        "Beşten az kayıt var. Bu bölgeyi puanlamadık.",
+        "Bu kategoride kayıt bulunamadı. Sahada doğrulama gerekli."
+      ]
+    }
+  ],
+  "categories": [
+    {
+      "id": "stationery",
+      "name": "Kırtasiye / fotokopi",
+      "school": 0.25,
+      "university": 0.5
+    },
+    {
+      "id": "cafe",
+      "name": "Kafe",
+      "school": 0.1,
+      "university": 0.7
+    },
+    {
+      "id": "pastry",
+      "name": "Pastane / tatlıcı",
+      "school": 0.2,
+      "university": 0.1
+    }
+  ],
+  "regions": [
+    {
+      "id": 0,
+      "name": "Yalnızbağ Kampüsü",
+      "lat": 39.80645,
+      "lon": 39.37793,
+      "pointCount": 1,
+      "coverage": "insufficient",
+      "counts": {
+        "school": 0,
+        "university": 1,
+        "stationery": 0,
+        "market": 0,
+        "cafe": 0,
+        "pastry": 0,
+        "mall": 0,
+        "bakery": 0,
+        "library": 0,
+        "restaurant": 0,
+        "pharmacy": 0
+      },
+      "nearest": {
+        "school": null,
+        "university": 150,
+        "stationery": null,
+        "market": null,
+        "cafe": null,
+        "pastry": null,
+        "mall": null,
+        "bakery": null,
+        "library": null,
+        "restaurant": null,
+        "pharmacy": null
+      },
+      "rent": null
+    },
+    {
+      "id": 1,
+      "name": "Erzincan Merkez",
+      "lat": 39.74676,
+      "lon": 39.49103,
+      "pointCount": 75,
+      "coverage": "mapped",
+      "counts": {
+        "school": 4,
+        "university": 0,
+        "stationery": 6,
+        "market": 11,
+        "cafe": 1,
+        "pastry": 1,
+        "mall": 7,
+        "bakery": 2,
+        "library": 0,
+        "restaurant": 17,
+        "pharmacy": 26
+      },
+      "nearest": {
+        "school": 290,
+        "university": null,
+        "stationery": 107,
+        "market": 111,
+        "cafe": 184,
+        "pastry": 412,
+        "mall": 90,
+        "bakery": 327,
+        "library": null,
+        "restaurant": 78,
+        "pharmacy": 95
+      },
+      "rent": null
+    },
+    {
+      "id": 2,
+      "name": "Başbağlar",
+      "lat": 39.75796,
+      "lon": 39.50278,
+      "pointCount": 17,
+      "coverage": "limited",
+      "counts": {
+        "school": 2,
+        "university": 2,
+        "stationery": 0,
+        "market": 0,
+        "cafe": 1,
+        "pastry": 0,
+        "mall": 0,
+        "bakery": 0,
+        "library": 0,
+        "restaurant": 0,
+        "pharmacy": 12
+      },
+      "nearest": {
+        "school": 315,
+        "university": 369,
+        "stationery": null,
+        "market": null,
+        "cafe": 283,
+        "pastry": null,
+        "mall": null,
+        "bakery": null,
+        "library": null,
+        "restaurant": null,
+        "pharmacy": 334
+      },
+      "rent": null
+    },
+    {
+      "id": 3,
+      "name": "Cumhuriyet",
+      "lat": 39.75444,
+      "lon": 39.49586,
+      "pointCount": 12,
+      "coverage": "limited",
+      "counts": {
+        "school": 5,
+        "university": 0,
+        "stationery": 0,
+        "market": 0,
+        "cafe": 1,
+        "pastry": 0,
+        "mall": 0,
+        "bakery": 0,
+        "library": 0,
+        "restaurant": 3,
+        "pharmacy": 3
+      },
+      "nearest": {
+        "school": 166,
+        "university": null,
+        "stationery": null,
+        "market": null,
+        "cafe": 549,
+        "pastry": null,
+        "mall": null,
+        "bakery": null,
+        "library": null,
+        "restaurant": 327,
+        "pharmacy": 300
+      },
+      "rent": null
+    },
+    {
+      "id": 4,
+      "name": "Barbaros",
+      "lat": 39.75232,
+      "lon": 39.50274,
+      "pointCount": 14,
+      "coverage": "limited",
+      "counts": {
+        "school": 4,
+        "university": 2,
+        "stationery": 0,
+        "market": 3,
+        "cafe": 1,
+        "pastry": 0,
+        "mall": 0,
+        "bakery": 0,
+        "library": 0,
+        "restaurant": 0,
+        "pharmacy": 4
+      },
+      "nearest": {
+        "school": 312,
+        "university": 750,
+        "stationery": null,
+        "market": 638,
+        "cafe": 739,
+        "pastry": null,
+        "mall": null,
+        "bakery": null,
+        "library": null,
+        "restaurant": null,
+        "pharmacy": 313
+      },
+      "rent": null
+    }
+  ],
+  "family": [
+    {
+      "zone": 1,
+      "name": "Erzincan Merkez",
+      "lat": 39.74676,
+      "lon": 39.49103,
+      "nearestM": {
+        "school": 290,
+        "stationery": 107,
+        "market": 111
+      },
+      "known": 3,
+      "score": 80,
+      "rent": null,
+      "budgetStatus": "not_requested"
+    },
+    {
+      "zone": 4,
+      "name": "Barbaros",
+      "lat": 39.75232,
+      "lon": 39.50274,
+      "nearestM": {
+        "school": 312,
+        "stationery": null,
+        "market": 638
+      },
+      "known": 2,
+      "score": 43,
+      "rent": null,
+      "budgetStatus": "not_requested"
+    },
+    {
+      "zone": 3,
+      "name": "Cumhuriyet",
+      "lat": 39.75444,
+      "lon": 39.49586,
+      "nearestM": {
+        "school": 166,
+        "stationery": null,
+        "market": null
+      },
+      "known": 1,
+      "score": 42,
+      "rent": null,
+      "budgetStatus": "not_requested"
+    },
+    {
+      "zone": 2,
+      "name": "Başbağlar",
+      "lat": 39.75796,
+      "lon": 39.50278,
+      "nearestM": {
+        "school": 315,
+        "stationery": null,
+        "market": null
+      },
+      "known": 1,
+      "score": 34,
+      "rent": null,
+      "budgetStatus": "not_requested"
+    },
+    {
+      "zone": 0,
+      "name": "Yalnızbağ Kampüsü",
+      "lat": 39.80645,
+      "lon": 39.37793,
+      "nearestM": {
+        "school": null,
+        "stationery": null,
+        "market": null
+      },
+      "known": 0,
+      "score": null,
+      "rent": null,
+      "budgetStatus": "not_requested"
+    }
+  ]
+}

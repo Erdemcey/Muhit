@@ -1,0 +1,152 @@
+{
+  "meta": {
+    "version": "1.0",
+    "city": "Erzincan",
+    "radiusM": 800,
+    "source": "© OpenStreetMap contributors",
+    "license": "ODbL 1.0",
+    "sourceUrl": "https://www.openstreetmap.org/copyright",
+    "importedAt": "2026-12-14T09:05:26.427Z",
+    "uniquePoints": 100,
+    "warning": "Harita kayıtları eksik olabilir. Puan satış veya kâr olasılığı değildir. Bölgeler kesişebilir. Mesafeler kuş uçuşudur."
+  },
+  "zone": 2,
+  "items": [
+    {
+      "id": "node/12453370965",
+      "kind": "cafe",
+      "name": "Baston Cafe Bay & Bayan Oyun Salonu",
+      "lat": 39.758492,
+      "lon": 39.499537,
+      "distanceM": 283
+    },
+    {
+      "id": "node/6029374590",
+      "kind": "school",
+      "name": null,
+      "lat": 39.755125,
+      "lon": 39.502854,
+      "distanceM": 315
+    },
+    {
+      "id": "node/11584321676",
+      "kind": "pharmacy",
+      "name": "Derman Eczanesi",
+      "lat": 39.75952,
+      "lon": 39.506115,
+      "distanceM": 334
+    },
+    {
+      "id": "way/219997710",
+      "kind": "university",
+      "name": null,
+      "lat": 39.758172,
+      "lon": 39.507091,
+      "distanceM": 369
+    },
+    {
+      "id": "way/219997448",
+      "kind": "school",
+      "name": "Erzincan Anadolu Lisesi",
+      "lat": 39.761255,
+      "lon": 39.504469,
+      "distanceM": 394
+    },
+    {
+      "id": "node/11584321677",
+      "kind": "pharmacy",
+      "name": "Nil Eczanesi",
+      "lat": 39.754104,
+      "lon": 39.499906,
+      "distanceM": 494
+    },
+    {
+      "id": "way/219997711",
+      "kind": "university",
+      "name": null,
+      "lat": 39.760374,
+      "lon": 39.50947,
+      "distanceM": 632
+    },
+    {
+      "id": "node/11584321675",
+      "kind": "pharmacy",
+      "name": "Murat Eczanesi",
+      "lat": 39.761508,
+      "lon": 39.508889,
+      "distanceM": 654
+    },
+    {
+      "id": "node/11584321971",
+      "kind": "pharmacy",
+      "name": "Gazi Eczanesi",
+      "lat": 39.761528,
+      "lon": 39.508999,
+      "distanceM": 663
+    },
+    {
+      "id": "node/11584321871",
+      "kind": "pharmacy",
+      "name": "Çakır Eczanesi",
+      "lat": 39.761501,
+      "lon": 39.509109,
+      "distanceM": 669
+    },
+    {
+      "id": "node/11584321870",
+      "kind": "pharmacy",
+      "name": "Özkan Eczanesi",
+      "lat": 39.761486,
+      "lon": 39.509249,
+      "distanceM": 678
+    },
+    {
+      "id": "node/11584321770",
+      "kind": "pharmacy",
+      "name": "Deva Eczanesi",
+      "lat": 39.761459,
+      "lon": 39.509361,
+      "distanceM": 684
+    },
+    {
+      "id": "node/11584321674",
+      "kind": "pharmacy",
+      "name": "Burak Eczanesi",
+      "lat": 39.761429,
+      "lon": 39.509463,
+      "distanceM": 689
+    },
+    {
+      "id": "node/11584321970",
+      "kind": "pharmacy",
+      "name": "Aktaş Eczanesi",
+      "lat": 39.761412,
+      "lon": 39.509563,
+      "distanceM": 695
+    },
+    {
+      "id": "node/11584321673",
+      "kind": "pharmacy",
+      "name": "Deniz Eczanesi",
+      "lat": 39.761333,
+      "lon": 39.5098,
+      "distanceM": 708
+    },
+    {
+      "id": "node/11584321672",
+      "kind": "pharmacy",
+      "name": "Erzincan Eczanesi",
+      "lat": 39.761217,
+      "lon": 39.510216,
+      "distanceM": 732
+    },
+    {
+      "id": "node/11584321671",
+      "kind": "pharmacy",
+      "name": "Ihlamur Eczanesi",
+      "lat": 39.761125,
+      "lon": 39.510534,
+      "distanceM": 750
+    }
+  ]
+}

@@ -1,0 +1,210 @@
+{
+  "meta": {
+    "version": "1.0",
+    "city": "Erzincan",
+    "radiusM": 800,
+    "source": "© OpenStreetMap contributors",
+    "license": "ODbL 1.0",
+    "sourceUrl": "https://www.openstreetmap.org/copyright",
+    "importedAt": "2026-12-14T09:05:26.427Z",
+    "uniquePoints": 100,
+    "warning": "Harita kayıtları eksik olabilir. Puan satış veya kâr olasılığı değildir. Bölgeler kesişebilir. Mesafeler kuş uçuşudur."
+  },
+  "categories": [
+    {
+      "id": "stationery",
+      "name": "Kırtasiye / fotokopi",
+      "school": 0.25,
+      "university": 0.5
+    },
+    {
+      "id": "cafe",
+      "name": "Kafe",
+      "school": 0.1,
+      "university": 0.7
+    },
+    {
+      "id": "pastry",
+      "name": "Pastane / tatlıcı",
+      "school": 0.2,
+      "university": 0.1
+    }
+  ],
+  "items": [
+    {
+      "id": 0,
+      "name": "Yalnızbağ Kampüsü",
+      "lat": 39.80645,
+      "lon": 39.37793,
+      "pointCount": 1,
+      "coverage": "insufficient",
+      "counts": {
+        "school": 0,
+        "university": 1,
+        "stationery": 0,
+        "market": 0,
+        "cafe": 0,
+        "pastry": 0,
+        "mall": 0,
+        "bakery": 0,
+        "library": 0,
+        "restaurant": 0,
+        "pharmacy": 0
+      },
+      "nearest": {
+        "school": null,
+        "university": 150,
+        "stationery": null,
+        "market": null,
+        "cafe": null,
+        "pastry": null,
+        "mall": null,
+        "bakery": null,
+        "library": null,
+        "restaurant": null,
+        "pharmacy": null
+      },
+      "rent": null
+    },
+    {
+      "id": 1,
+      "name": "Erzincan Merkez",
+      "lat": 39.74676,
+      "lon": 39.49103,
+      "pointCount": 75,
+      "coverage": "mapped",
+      "counts": {
+        "school": 4,
+        "university": 0,
+        "stationery": 6,
+        "market": 11,
+        "cafe": 1,
+        "pastry": 1,
+        "mall": 7,
+        "bakery": 2,
+        "library": 0,
+        "restaurant": 17,
+        "pharmacy": 26
+      },
+      "nearest": {
+        "school": 290,
+        "university": null,
+        "stationery": 107,
+        "market": 111,
+        "cafe": 184,
+        "pastry": 412,
+        "mall": 90,
+        "bakery": 327,
+        "library": null,
+        "restaurant": 78,
+        "pharmacy": 95
+      },
+      "rent": null
+    },
+    {
+      "id": 2,
+      "name": "Başbağlar",
+      "lat": 39.75796,
+      "lon": 39.50278,
+      "pointCount": 17,
+      "coverage": "limited",
+      "counts": {
+        "school": 2,
+        "university": 2,
+        "stationery": 0,
+        "market": 0,
+        "cafe": 1,
+        "pastry": 0,
+        "mall": 0,
+        "bakery": 0,
+        "library": 0,
+        "restaurant": 0,
+        "pharmacy": 12
+      },
+      "nearest": {
+        "school": 315,
+        "university": 369,
+        "stationery": null,
+        "market": null,
+        "cafe": 283,
+        "pastry": null,
+        "mall": null,
+        "bakery": null,
+        "library": null,
+        "restaurant": null,
+        "pharmacy": 334
+      },
+      "rent": null
+    },
+    {
+      "id": 3,
+      "name": "Cumhuriyet",
+      "lat": 39.75444,
+      "lon": 39.49586,
+      "pointCount": 12,
+      "coverage": "limited",
+      "counts": {
+        "school": 5,
+        "university": 0,
+        "stationery": 0,
+        "market": 0,
+        "cafe": 1,
+        "pastry": 0,
+        "mall": 0,
+        "bakery": 0,
+        "library": 0,
+        "restaurant": 3,
+        "pharmacy": 3
+      },
+      "nearest": {
+        "school": 166,
+        "university": null,
+        "stationery": null,
+        "market": null,
+        "cafe": 549,
+        "pastry": null,
+        "mall": null,
+        "bakery": null,
+        "library": null,
+        "restaurant": 327,
+        "pharmacy": 300
+      },
+      "rent": null
+    },
+    {
+      "id": 4,
+      "name": "Barbaros",
+      "lat": 39.75232,
+      "lon": 39.50274,
+      "pointCount": 14,
+      "coverage": "limited",
+      "counts": {
+        "school": 4,
+        "university": 2,
+        "stationery": 0,
+        "market": 3,
+        "cafe": 1,
+        "pastry": 0,
+        "mall": 0,
+        "bakery": 0,
+        "library": 0,
+        "restaurant": 0,
+        "pharmacy": 4
+      },
+      "nearest": {
+        "school": 312,
+        "university": 750,
+        "stationery": null,
+        "market": 638,
+        "cafe": 739,
+        "pastry": null,
+        "mall": null,
+        "bakery": null,
+        "library": null,
+        "restaurant": null,
+        "pharmacy": 313
+      },
+      "rent": null
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "meta": {
+    "version": "1.0",
+    "city": "Erzincan",
+    "radiusM": 800,
+    "source": "© OpenStreetMap contributors",
+    "license": "ODbL 1.0",
+    "sourceUrl": "https://www.openstreetmap.org/copyright",
+    "importedAt": "2026-12-14T09:05:26.427Z",
+    "uniquePoints": 100,
+    "warning": "Harita kayıtları eksik olabilir. Puan satış veya kâr olasılığı değildir. Bölgeler kesişebilir. Mesafeler kuş uçuşudur."
+  },
+  "budget": null,
+  "items": [
+    {
+      "zone": 1,
+      "name": "Erzincan Merkez",
+      "lat": 39.74676,
+      "lon": 39.49103,
+      "nearestM": {
+        "school": 290,
+        "stationery": 107,
+        "market": 111
+      },
+      "known": 3,
+      "score": 80,
+      "rent": null,
+      "budgetStatus": "not_requested"
+    },
+    {
+      "zone": 4,
+      "name": "Barbaros",
+      "lat": 39.75232,
+      "lon": 39.50274,
+      "nearestM": {
+        "school": 312,
+        "stationery": null,
+        "market": 638
+      },
+      "known": 2,
+      "score": 43,
+      "rent": null,
+      "budgetStatus": "not_requested"
+    },
+    {
+      "zone": 3,
+      "name": "Cumhuriyet",
+      "lat": 39.75444,
+      "lon": 39.49586,
+      "nearestM": {
+        "school": 166,
+        "stationery": null,
+        "market": null
+      },
+      "known": 1,
+      "score": 42,
+      "rent": null,
+      "budgetStatus": "not_requested"
+    },
+    {
+      "zone": 2,
+      "name": "Başbağlar",
+      "lat": 39.75796,
+      "lon": 39.50278,
+      "nearestM": {
+        "school": 315,
+        "stationery": null,
+        "market": null
+      },
+      "known": 1,
+      "score": 34,
+      "rent": null,
+      "budgetStatus": "not_requested"
+    },
+    {
+      "zone": 0,
+      "name": "Yalnızbağ Kampüsü",
+      "lat": 39.80645,
+      "lon": 39.37793,
+      "nearestM": {
+        "school": null,
+        "stationery": null,
+        "market": null
+      },
+      "known": 0,
+      "score": null,
+      "rent": null,
+      "budgetStatus": "not_requested"
+    }
+  ],
+  "unknownRent": [
+    1,
+    4,
+    3,
+    2,
+    0
+  ],
+  "note": "Erişim puanında yalnız haritada bulunan hizmetler katkı verir. Eksik mesafeler null. Kirası bilinmeyenler bütçe filtresinden geçmez."
+}
