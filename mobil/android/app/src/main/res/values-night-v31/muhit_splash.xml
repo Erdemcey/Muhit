@@ -1,0 +1,15 @@
+<resources>
+
+    <style
+        name="LaunchTheme"
+        parent="@android:style/Theme.Black.NoTitleBar">
+
+        <item name="android:windowSplashScreenBackground">@color/muhit_navy</item>
+
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/muhit_splash</item>
+
+        <item name="android:windowBackground">@color/muhit_navy</item>
+
+    </style>
+
+</resources>
