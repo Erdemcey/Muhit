@@ -14,6 +14,9 @@ class CompetitorMap extends StatefulWidget {
   final List<Map<String, dynamic>> properties;
 
   final int selectedIndex;
+  final int radiusM;
+  final bool isFamily;
+  final bool competitorsTruncated;
   final ValueChanged<int>? onLocationSelected;
 
   const CompetitorMap({
@@ -22,6 +25,9 @@ class CompetitorMap extends StatefulWidget {
     required this.competitors,
     required this.properties,
     this.selectedIndex = 0,
+    this.radiusM = 800,
+    this.isFamily = false,
+    this.competitorsTruncated = false,
     this.onLocationSelected,
   });
 
@@ -34,9 +40,8 @@ class _CompetitorMapState extends State<CompetitorMap> {
 
   static const Distance _distance = Distance(roundResult: false);
 
-  static const double _analysisRadius = 800;
-
   bool _mapReady = false;
+  bool _tileError = false;
 
   @override
   void dispose() {
@@ -44,7 +49,6 @@ class _CompetitorMapState extends State<CompetitorMap> {
     super.dispose();
   }
 
-  // Backend koordinatlarını güvenli şekilde okur.
   LatLng? _getPoint(Map<String, dynamic> item) {
     final lat = double.tryParse(item['lat']?.toString() ?? '');
 
@@ -55,6 +59,7 @@ class _CompetitorMapState extends State<CompetitorMap> {
     if (!lat.isFinite || !lon.isFinite) return null;
 
     if (lat < -90 || lat > 90) return null;
+
     if (lon < -180 || lon > 180) return null;
 
     return LatLng(lat, lon);
@@ -79,13 +84,52 @@ class _CompetitorMapState extends State<CompetitorMap> {
     return _getPoint(location);
   }
 
-  // Bölge değiştiğinde haritayı yeni konuma taşır.
+  // Backend tarafından uygulanan analiz yarıçapı
+  double get _analysisRadius {
+    final radius = double.tryParse(
+      _selectedLocation?['radiusM']?.toString() ?? '',
+    );
+
+    if (radius != null && [400.0, 800.0, 1500.0].contains(radius)) {
+      return radius;
+    }
+
+    if ([400, 800, 1500].contains(widget.radiusM)) {
+      return widget.radiusM.toDouble();
+    }
+
+    return 800;
+  }
+
+  String get _radiusLabel {
+    if (_analysisRadius == 1500) {
+      return '1,5 km';
+    }
+
+    return '${_analysisRadius.toInt()} m';
+  }
+
   @override
   void didUpdateWidget(covariant CompetitorMap oldWidget) {
     super.didUpdateWidget(oldWidget);
 
-    if (oldWidget.selectedIndex != widget.selectedIndex ||
-        oldWidget.locations != widget.locations) {
+    final oldIndex = oldWidget.selectedIndex;
+
+    final oldLocation = oldIndex >= 0 && oldIndex < oldWidget.locations.length
+        ? oldWidget.locations[oldIndex]
+        : null;
+
+    final currentLocation = _selectedLocation;
+
+    final changed =
+        oldIndex != widget.selectedIndex ||
+        oldWidget.radiusM != widget.radiusM ||
+        oldLocation?['id'] != currentLocation?['id'] ||
+        oldLocation?['radiusM'] != currentLocation?['radiusM'] ||
+        oldLocation?['lat'] != currentLocation?['lat'] ||
+        oldLocation?['lon'] != currentLocation?['lon'];
+
+    if (changed) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (!mounted || !_mapReady) return;
 
@@ -107,7 +151,7 @@ class _CompetitorMapState extends State<CompetitorMap> {
     );
   }
 
-  // 800 metre yarıçaplı gerçek koordinat çemberi
+  // Dinamik analiz çemberi
   List<LatLng> _createCircle(LatLng center) {
     return List.generate(
       121,
@@ -115,7 +159,7 @@ class _CompetitorMapState extends State<CompetitorMap> {
     );
   }
 
-  // Önerilen bölgeler
+  // Önerilen araştırma bölgeleri
   List<Marker> _buildLocationMarkers() {
     final markers = <Marker>[];
 
@@ -142,6 +186,7 @@ class _CompetitorMapState extends State<CompetitorMap> {
                 child: Container(
                   width: isSelected ? 46 : 36,
                   height: isSelected ? 46 : 36,
+                  alignment: Alignment.center,
                   decoration: BoxDecoration(
                     color: AppColors.recommendedPin,
                     shape: BoxShape.circle,
@@ -157,7 +202,6 @@ class _CompetitorMapState extends State<CompetitorMap> {
                       ),
                     ],
                   ),
-                  alignment: Alignment.center,
                   child: Text(
                     '${i + 1}',
                     style: AppTextStyles.cardTitle.copyWith(
@@ -176,20 +220,35 @@ class _CompetitorMapState extends State<CompetitorMap> {
     return markers;
   }
 
-  // Seçilen bölgenin 800 metre çevresindeki rakipler
+  // v4.1 rakip eşleştirmesi
   List<Marker> _buildCompetitorMarkers(LatLng center) {
+    if (widget.isFamily) return [];
+
     final markers = <Marker>[];
+
+    final selectedId = _selectedLocation?['id']?.toString();
+
+    if (selectedId == null) return markers;
 
     for (final competitor in widget.competitors) {
       final point = _getPoint(competitor);
 
       if (point == null) continue;
 
-      final distance = _distance(center, point);
+      final locationIds = competitor['locationIds'];
 
-      if (distance > _analysisRadius) continue;
+      if (locationIds is List) {
+        final belongsToLocation = locationIds.any(
+          (id) => id.toString() == selectedId,
+        );
 
-      final name = competitor['name']?.toString();
+        if (!belongsToLocation) continue;
+      } else {
+        // Önceki API sürümüyle uyumluluk
+        final distance = _distance(center, point);
+
+        if (distance > _analysisRadius) continue;
+      }
 
       markers.add(
         Marker(
@@ -197,13 +256,11 @@ class _CompetitorMapState extends State<CompetitorMap> {
           width: 20,
           height: 20,
           child: Tooltip(
-            message: name == null || name.trim().isEmpty
-                ? 'Harita kaydı'
-                : name,
+            message: 'Harita kaydı',
             child: Center(
               child: Container(
-                width: 12,
-                height: 12,
+                width: 13,
+                height: 13,
                 decoration: BoxDecoration(
                   color: AppColors.competitorPin,
                   shape: BoxShape.circle,
@@ -219,22 +276,35 @@ class _CompetitorMapState extends State<CompetitorMap> {
     return markers;
   }
 
-  // Seçilen bölgeyle eşleşen taşınmazlar
+  // v4.1 taşınmaz eşleştirmesi
   List<Marker> _buildPropertyMarkers() {
     final markers = <Marker>[];
 
-    final selectedLocation = _selectedLocation;
+    final location = _selectedLocation;
 
-    if (selectedLocation == null || selectedLocation['id'] == null) {
-      return markers;
-    }
+    if (location == null) return markers;
 
-    final selectedId = selectedLocation['id'].toString();
+    final selectedId = location['id']?.toString();
+
+    final propertyIds = location['propertyIds'];
 
     for (final property in widget.properties) {
-      final propertyLocationId = property['locationId']?.toString();
+      final propertyId = property['id']?.toString();
 
-      if (propertyLocationId != selectedId) continue;
+      if (propertyIds is List) {
+        if (propertyId == null) continue;
+
+        final belongsToLocation = propertyIds.any(
+          (id) => id.toString() == propertyId,
+        );
+
+        if (!belongsToLocation) continue;
+      } else {
+        if (selectedId == null ||
+            property['locationId']?.toString() != selectedId) {
+          continue;
+        }
+      }
 
       final point = _getPoint(property);
 
@@ -271,6 +341,18 @@ class _CompetitorMapState extends State<CompetitorMap> {
     }
 
     return markers;
+  }
+
+  void _handleTileError() {
+    if (_tileError || !mounted) return;
+
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted && !_tileError) {
+        setState(() {
+          _tileError = true;
+        });
+      }
+    });
   }
 
   @override
@@ -327,7 +409,10 @@ class _CompetitorMapState extends State<CompetitorMap> {
                 const SizedBox(width: 10),
 
                 Expanded(
-                  child: Text('Bölge haritası', style: AppTextStyles.cardTitle),
+                  child: Text(
+                    widget.isFamily ? 'Yaşam alanları' : 'Bölge haritası',
+                    style: AppTextStyles.cardTitle,
+                  ),
                 ),
 
                 Container(
@@ -340,9 +425,10 @@ class _CompetitorMapState extends State<CompetitorMap> {
                     borderRadius: BorderRadius.circular(20),
                   ),
                   child: Text(
-                    '800 m',
+                    _radiusLabel,
                     style: AppTextStyles.label.copyWith(
                       color: AppColors.primary,
+                      fontWeight: FontWeight.w700,
                     ),
                   ),
                 ),
@@ -350,7 +436,7 @@ class _CompetitorMapState extends State<CompetitorMap> {
             ),
           ),
 
-          // Gerçek harita
+          // İnteraktif harita
           SizedBox(
             height: MediaQuery.sizeOf(context).height * 0.45,
             child: Stack(
@@ -370,15 +456,17 @@ class _CompetitorMapState extends State<CompetitorMap> {
                     },
                   ),
                   children: [
-                    // OpenStreetMap harita katmanı
                     TileLayer(
                       urlTemplate:
                           'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
                       userAgentPackageName: 'com.example.bolge_analizi',
                       maxNativeZoom: 19,
+                      errorTileCallback: (tile, error, stack) {
+                        _handleTileError();
+                      },
                     ),
 
-                    // Analiz alanı dolgusu
+                    // Seçili analiz alanı
                     CircleLayer(
                       circles: [
                         CircleMarker(
@@ -391,7 +479,7 @@ class _CompetitorMapState extends State<CompetitorMap> {
                       ],
                     ),
 
-                    // Kesik çizgili analiz çemberi
+                    // Dinamik kesik çember
                     PolylineLayer(
                       polylines: [
                         Polyline(
@@ -404,7 +492,8 @@ class _CompetitorMapState extends State<CompetitorMap> {
                     ),
 
                     // Rakip işletmeler
-                    MarkerLayer(markers: _buildCompetitorMarkers(center)),
+                    if (!widget.isFamily)
+                      MarkerLayer(markers: _buildCompetitorMarkers(center)),
 
                     // Taşınmazlar
                     MarkerLayer(markers: _buildPropertyMarkers()),
@@ -412,7 +501,6 @@ class _CompetitorMapState extends State<CompetitorMap> {
                     // Önerilen bölgeler
                     MarkerLayer(markers: _buildLocationMarkers()),
 
-                    // Harita kaynak gösterimi
                     const RichAttributionWidget(
                       attributions: [
                         TextSourceAttribution('OpenStreetMap contributors'),
@@ -421,7 +509,7 @@ class _CompetitorMapState extends State<CompetitorMap> {
                   ],
                 ),
 
-                // Haritayı merkeze getir butonu
+                // Merkeze dön
                 Positioned(
                   right: 12,
                   top: 12,
@@ -444,6 +532,17 @@ class _CompetitorMapState extends State<CompetitorMap> {
             ),
           ),
 
+          // Harita yükleme uyarısı
+          if (_tileError)
+            Padding(
+              padding: const EdgeInsets.all(12),
+              child: Text(
+                'Haritanın bazı bölümleri yüklenemedi. '
+                'Analiz sonuçlarını aşağıdan inceleyebilirsiniz.',
+                style: AppTextStyles.helper.copyWith(color: AppColors.warning),
+              ),
+            ),
+
           // Harita açıklamaları
           Padding(
             padding: const EdgeInsets.all(16),
@@ -453,12 +552,52 @@ class _CompetitorMapState extends State<CompetitorMap> {
               children: [
                 _buildLegendItem('Önerilen bölge', AppColors.recommendedPin),
 
-                _buildLegendItem('Rakip işletme', AppColors.competitorPin),
+                if (!widget.isFamily)
+                  _buildLegendItem('Rakip işletme', AppColors.competitorPin),
 
                 _buildLegendItem(
-                  'Taşınmaz',
+                  widget.isFamily ? 'Konut' : 'Taşınmaz',
                   AppColors.propertyPin,
                   diamond: true,
+                ),
+              ],
+            ),
+          ),
+
+          // Eksik rakip verisi uyarısı
+          if (widget.competitorsTruncated && !widget.isFamily)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+              child: Text(
+                'Yoğunluk nedeniyle tüm rakip noktaları '
+                'haritada gösterilmemektedir.',
+                style: AppTextStyles.helper.copyWith(color: AppColors.warning),
+              ),
+            ),
+
+          const Divider(height: 1),
+
+          // Veri kaynağı ve tarih
+          Padding(
+            padding: const EdgeInsets.all(14),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Icon(
+                  LucideIcons.info,
+                  size: 17,
+                  color: AppColors.textSecondary,
+                ),
+
+                const SizedBox(width: 8),
+
+                Expanded(
+                  child: Text(
+                    '© OpenStreetMap katkıcıları\n'
+                    'Analiz veri tarihi: 09.12.2026\n'
+                    'Mesafeler kuş uçuşudur.',
+                    style: AppTextStyles.helper,
+                  ),
                 ),
               ],
             ),
@@ -468,7 +607,6 @@ class _CompetitorMapState extends State<CompetitorMap> {
     );
   }
 
-  // Harita renk açıklamaları
   Widget _buildLegendItem(String label, Color color, {bool diamond = false}) {
     return Row(
       mainAxisSize: MainAxisSize.min,
