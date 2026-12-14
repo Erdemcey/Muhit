@@ -283,31 +283,8 @@ export function buildDistrict(scene) {
           box(x + 20, 0.01, z + m * 4, 0.12, 0.07, 2.2, paint)
           box(x + m * 4, 0.01, z + 20, 2.2, 0.07, 0.12, paint)
         }
-        for (let m = 0; m < 3; m++) {
-          const cx = x + rand() * 25 - 12.5,
-            cz = z + (m % 2 ? 18.2 : 21.8)
-          box(cx, 0.6, cz, 3.8, 0.9, 1.78, pick(walls))
-          box(cx, 1.18, cz, 2.37, 0.67, 1.67, 0x203347)
-          for (const t of [-1, 1]) {
-            for (const v of [-1, 1]) {
-              box(cx + t * 1.22, 0.32, cz + v * 0.8, 0.67, 0.64, 0.32, 0x141a23)
-              box(
-                cx + t * 1.92,
-                0.65,
-                cz + v * 0.63,
-                0.085,
-                0.23,
-                0.43,
-                t > 0 ? 0xffefae : 0xff6933,
-                0,
-                bright,
-              )
-            }
-            box(cx, 1.21, cz + t * 0.85, 0.1, 0.6, 0.08, 0x525c67)
-          }
-          box(cx, 1.54, cz, 2.29, 0.12, 1.68, 0x81909c)
-          glow(cx + 1.96, 0.7, cz, 2.7)
-        }
+        // Keep the district layout stable when traffic is rendered separately.
+        for (let m = 0; m < 6; m++) rand()
       }
       if (i === 0 && j === 0) {
         campus(x, z)
@@ -358,63 +335,6 @@ export function buildDistrict(scene) {
         }
       } else for (let k = 0; k < 12; k++) tree(x + rand() * 25 - 12, z + rand() * 25 - 12, 1.7, false)
     }
-  // Small street details give the shopfronts and courtyards a human scale.
-  function pedestrian(x, z, scale = 1) {
-    const coat = pick([0xe9a34c, 0xe47257, 0x45859d, 0x5abf9e, 0xd8c4a9])
-    const c = pick([0xba7751, 0xf1c692, 0xd8a97e])
-    const a = rand() * Math.PI
-    shadow(x, z, 1.7, 1.3, 0.39)
-    part('crown', x, 0.35 + 1.54 * scale, z, 0.38 * scale, 0.45 * scale, 0.38 * scale, c)
-    part('crown', x, 0.35 + 1.67 * scale, z, 0.4 * scale, 0.26 * scale, 0.4 * scale, 0x302d35)
-    box(x, 0.35 + 1.04 * scale, z, 0.47 * scale, 0.64 * scale, 0.31 * scale, coat, a)
-    for (const t of [-1, 1]) {
-      box(
-        x + t * 0.12 * Math.cos(a),
-        0.35 + 0.39 * scale,
-        z - t * 0.12 * Math.sin(a),
-        0.16 * scale,
-        0.78 * scale,
-        0.18 * scale,
-        0x1d3146,
-        a,
-      )
-      box(
-        x + t * 0.3 * Math.cos(a),
-        0.35 + scale,
-        z - t * 0.3 * Math.sin(a),
-        0.13 * scale,
-        0.6 * scale,
-        0.15 * scale,
-        coat,
-        a,
-      )
-    }
-  }
-  for (const [x, z] of [
-    [-3, 7],
-    [2, 6],
-    [1, 7],
-    [5, 12],
-    [-7, 15],
-    [29, 15.6],
-    [36, 15.6],
-    [37, 15.5],
-    [46, 15.5],
-    [44, 25.4],
-    [32, 25],
-    [1, 33],
-    [78, 27],
-    [77, 26],
-    [84, 33],
-    [67, 25],
-    [80, 7],
-    [48, 38],
-    [42, 37],
-  ]) {
-    pedestrian(x, z)
-  }
-  pedestrian(78.9, 27, 0.7)
-  pedestrian(84.7, 33, 0.64)
   for (const x of [27.6, 38.3, 41.7, 52.4]) {
     box(x, 0.74, 15.4, 0.85, 0.83, 0.8, 0x974837)
     part('crown', x, 1.6, 15.4, 1.15, 1.35, 1.15, 0x33855b)

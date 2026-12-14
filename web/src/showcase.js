@@ -1,6 +1,6 @@
 // Reconstructed product screens. Values belong to the supplied Konya example.
 const map =
-  '<div class="street"><i>1</i><i>3</i><s></s><s></s><s></s><s></s><s></s></div>'
+  '<div class="street"><i>1</i><i>2</i><s></s><s></s><s></s><s></s><s></s></div>'
 const cardMap =
   '<div class="sheet mapbox"><b>◈　Bölge haritası</b><small>800 m</small>' +
   map +
@@ -9,100 +9,38 @@ function region(name) {
   return '<div class="zone">Haritada seçilen bölge<b>⌖　' + name + '</b></div>'
 }
 function report(first) {
-  const [id, title, district, score, count, expected, points, diff] = first
-    ? [
-        '01',
-        'Selçuklu',
-        'Selçuklu',
-        '78,2',
-        '5',
-        '33,7',
-        '3 üniversite / yüksekokul kaydı, 9 okul kaydı, 10 park kaydı, 15 banka kaydı',
-        '28,7',
-      ]
-    : [
-        '03',
-        'Şemsitebrizi',
-        'Karatay',
-        '63,4',
-        '9',
-        '17,1',
-        '1 üniversite / yüksekokul kaydı, 10 okul kaydı, 9 park kaydı, 24 banka kaydı',
-        '8,1',
-      ]
-  return (
-    (first ? '<b>⌁　Detaylı bölge analizleri</b>' : '') +
-    '<div class="sheet"><div class="rank">' +
-    id +
-    '</div><b>' +
-    title +
-    '</b>' +
-    district +
-    '<br><br>' +
-    (first ? '' : 'Taşınmaza yakın alternatif<br><br>') +
-    'Uygunluk puanı　<strong>' +
-    score +
-    '/100</strong><div class="meter" style="--n:' +
-    score.replace(',', '.') +
-    '%"></div><div class="metrics"><div>▧<b>' +
-    count +
-    '</b>800 m içinde rakip</div><div>▥<b>' +
-    expected +
-    '</b>Beklenen işletme</div></div><h4>Neden burası?</h4>◎　800 m içinde ' +
-    points +
-    ' var.<br><br>◇　Benzer 24 çevrede kırpılmış ortalama ' +
-    expected +
-    ' işletme, burada ' +
-    count +
-    ' kayıt var.<h4>Fırsatlar</h4>✓　Benzer çevrelere göre ' +
-    diff +
-    ' daha az kayıt var. Yerinde talep araştırmasına değer.<br><br>✓　Okul ve kampüs yakınlığı ders saatlerinde müşteri sağlayabilir.<h4>Riskler</h4>Tatil dönemlerinde öğrenci hareketliliği azalabilir.</div>'
-  )
+  const area=first?'Selçuklu':'Şemsitebrizi'
+  const score=first?'78,2':'63,4'
+  return `<b>⌁　Kafe için bölge analizi</b><div class="sheet"><div class="rank">${first?'01':'02'}</div><b>${area}</b>Konya · 800 m<br><br>Uygunluk puanı　<strong>${score}/100</strong><div class="meter" style="--n:${score.replace(',','.')}%"></div>
+  <div class="metrics"><div>▧<b>${first?5:9}</b>Benzer kafe</div><div>▥<b>${first?3:1}</b>Kampüs</div></div>
+  <h4>Neden bu puan?</h4>${first?'Daha fazla kampüs ve daha az rakip, öğrencilere ulaşmak isteyen bir kafe için bu bölgeyi öne çıkarıyor.':'Yakında bir kampüs var. Aynı mesafede daha çok kafe bulunduğu için rekabet puanı düşürüyor.'}
+  <h4>Fırsat</h4>Öğrenciler ders çıkışında uğrayabilir.<h4>Risk</h4>Tatilde yaya hareketliliği azalabilir.<h4>Yerinde incele</h4>Öğrenciler hangi çıkıştan durağa yürüyor?</div>`
 }
-const listing =
-  '<div class="zone">İlan bedeli<b>20.166,67 TL <sub>TRY/month</sub></b></div><br>Kullanım alanı<b>155 m²</b><br>İlan kaynağı<b>Konya Büyükşehir Belediyesi • ILN02615786</b><br>Son tarih<b>22.12.2026</b>'
 const pages = [
-  [
-    'İş fikri',
-    '<strong>✧</strong><h2>Bugün hangi fırsatı keşfedelim?</h2>İş fikrini ve bütçeni anlat. Senin için uygun bölgeleri, rekabeti ve yatırım fırsatlarını inceleyelim.<br><br>Araştırılacak şehir<div class="sheet">⌖　konya</div><b>Örnek sorular</b><div class="sheet"><b>Kafe açmak istiyorum</b>Üniversiteye yakın bölgeleri keşfet.</div><div class="sheet"><b>Yeni bir işletme kuracağım</b>Rekabetin düşük olduğu bölgeleri araştır.</div><div class="sheet"><b>Çiçekçi açmak istiyorum</b></div>',
-  ],
-  [
-    'Önerilen bölgeler',
-    '<div class="bubble">Üniversiteye yakın kafe açmak istiyorum. Aylık kiram en fazla 30 bin TL olsun.</div><div class="sheet">Konya için 214 çevreyi karşılaştırdım. İlk inceleme alanı Selçuklu. Benzer 24 çevrede kırpılmış ortalama 33,7 işletme, burada 5 kayıt var. Son sıraya bir taşınmaza yakın alternatif ekledim. Adayların kullanım iznini yerinde teyit edin.</div><b>▥　Önerilen bölgeler</b>3 bölge araştırma için önerildi.' +
-      cardMap,
-  ],
-  ['Bölge haritası', cardMap + region('Selçuklu')],
-  ['Selçuklu', report(true)],
-  ['Şemsitebrizi', report(false)],
-  [
-    'Eşleşen taşınmaz',
-    region('Şemsitebrizi') +
-      '<b>▧　Eşleşen taşınmazlar</b><div class="sheet"><b>Taşınmaz ilanı</b>Sahipata • Sahipata Cd. 164/B<div class="notice">Haritada yaklaşık konum gösterilmektedir.</div>' +
-      listing +
-      '</div>',
-  ],
-  [
-    'İlan ayrıntıları',
-    '<div class="sheet">' +
-      listing +
-      '<div class="notice">Dikkat edilmesi gerekenler<br>• İhale muhammen bedeli kesin fiyat değildir.<br>• Seçilen faaliyete izin verildiğini ve ruhsat koşullarını doğrulayın.<br>• Yakındaki referans noktası komşu ilçede.<br>• Referans konumu yaklaşık. Kapı konumu doğrulanmadı.</div><div class="bubble">İlanı aç</div></div><b>Detaylı bölge analizleri</b>',
-  ],
+ ['İhtiyacını anlat','<strong>✧</strong><h2>Nasıl bir muhit arıyorsun?</h2>Şehrini seç, günlük ihtiyaçlarını veya iş fikrini anlat.<br><br>Şehir<div class="sheet">⌖　Konya</div><b>Örnek istekler</b><div class="sheet"><b>Kafe açmak istiyorum.</b>Üniversiteye yakın olsun.</div><div class="sheet"><b>Ailemle taşınacağım.</b>Okula ve parka yakın bir mahalle arıyorum.</div><div class="sheet"><b>Fırınıma yeni şube arıyorum.</b>Teslimat kolay olsun.</div>'],
+ ['Bölge önerileri','<div class="bubble">Konya’da üniversiteye yakın bir kafe açmak istiyorum.</div><div class="sheet">800 m içinde Selçuklu örneğinde 3 kampüs ve 5 kafe var. Şemsitebrizi örneğinde 1 kampüs ve 9 kafe var. Kampüse yakınlık önceliğin olduğu için önce Selçuklu’yu inceleyebilirsin.</div><b>Önerilen bölgeler</b>'+cardMap],
+ ['Yakın çevre',cardMap+region('Selçuklu')+'<div class="sheet">400 m　•　<b style="display:inline">800 m</b>　•　1,5 km<br>Mesafeye göre çevredeki noktalar değişir.</div>'],
+ ['Selçuklu',report(true)],
+ ['Şemsitebrizi',report(false)],
+ ['Taşınmaz adayı',region('Şemsitebrizi')+'<b>Taşınmaz adayı</b><div class="sheet"><b>Örnek dükkân · Yaklaşık konum</b><div class="notice">Bu kart bir örnektir. Güncel ilan bilgisi içermez.</div><div class="zone">Kullanım amacı<b>Kafe</b></div><br><b>Kaynak</b>MUHİT örnek verisi<br><br><b>Fiyat ve adres</b>Doğrulanmadı.<h4>Yerinde incele</h4>Güncel bedeli ve kullanım koşullarını kaynağından doğrula.</div>'],
+ ['Okul ve park','<div class="bubble">Çocuğumun okuluna ve parka yakın bir mahalle arıyorum.</div><div class="sheet"><b>Selçuklu · 800 m</b>Seçtiğin okul ve bir park çemberin içinde. Günlük erişimi karşılaştırmak için okul çıkışında parka giden yolu yürü.</div>'+cardMap.replace('Rakip işletme','Park').replace('Taşınmaz','Okul')],
 ]
 function phone(i) {
   return (
-    '<div class="phone"><div class="glass"><div class="status">2:18 <i></i> ◢ ▰</div><div class="mobileTitle"><i></i><div>MUHİT-TİN<sub>Konum analiz asistanı</sub></div>✎</div><div class="page">' +
+    '<div class="phone"><div class="glass"><div class="status">2:18 <i></i> ◢ ▰</div><div class="mobileTitle"><i></i><div>MUHİT-TİN<sub>Örnek uygulama ekranı</sub></div>✎</div><div class="page">' +
     pages[i][1] +
-    '</div><div class="compose">İş fikrini anlat… <b>↑</b></div></div></div>'
+    '</div><div class="compose">İhtiyacını anlat… <b>↑</b></div></div></div>'
   )
 }
-export function showcase(devices, demo) {
+export function showcase(devices, finalCollage, demo) {
   devices.innerHTML = [1, 3, 2].map(phone).join('')
+  finalCollage.innerHTML = [0, 5, 3].map(phone).join('')
   let i = 0
   function display(n) {
     i = (n + pages.length) % pages.length
     demo.querySelector('#sample').innerHTML = phone(i)
     demo.querySelector('.browse strong').textContent =
-      i + 1 + ' / 7　' + pages[i][0]
+      'Örnek uygulama ekranı · ' + (i + 1) + ' / 7'
   }
   demo.querySelector('.browse strong').textContent = ''
   demo

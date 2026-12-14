@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#061828">
-  <title>Muhit — İş fikrin için doğru muhit.</title>
-  <meta name="description" content="Muhit’in sekiz bölümlük hikâyesini keşfedin. İş kurmak veya bir mahalle seçmek isteyenler için konum tabanlı karar desteği fikri.">
+  <title>MUHİT Şehir Atlası | İşin ve yaşamın için doğru muhiti keşfet</title>
+  <meta name="description" content="İş yeri açarken, yeni şube planlarken veya taşınırken MUHİT ile bölgeleri haritada karşılaştır. Önerilerin nedenlerini gör ve web üzerinden örneklerle dene.">
   <link rel="icon" href="./isaret.svg">
   <link rel="preload" as="image" href="./map.webp">
   <link rel="stylesheet" href="./src/style.css">
@@ -17,15 +17,17 @@
     <div id="reserve"></div>
     <canvas id="world"></canvas>
     <div id="opening"></div>
-    <div id="closing" class="plate"><img alt="" src="./yarimada.webp"></div>
+    <div id="closing"></div>
     <div class="shade"></div>
     <div id="labels"></div>
   </div>
   <div id="devices" aria-hidden="true"></div>
+  <div id="final-collage" aria-hidden="true"></div>
   <header>
-    <button class="brand" id="home" aria-label="Muhit, başlangıca dön"><img src="./isaret.svg" alt="">Muhit</button>
+    <button class="brand" id="home" aria-label="Muhit, başlangıca dön"><img src="./isaret.svg" alt="">MUHİT</button>
     <div class="tools">
-      <a class="webTry" href="./web/index.html" target="_blank" rel="noopener noreferrer">Web sürümünü deneyin</a><button data-panel="app" class="getApp">Ücretsiz indir</button><button id="tour" aria-pressed="false" aria-label="Otomatik gezi"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5Q4 1 5.4 1.9L14 7.2Q15 8 14 8.8L5.4 14.1Q4 15 4 13.5Z"/><path d="M3 2h3.5v12H3zm6.5 0H13v12H9.5z"/></svg><span>Otomatik gezi</span></button>
+      <a class="webTry webButton" id="header-web-link" href="./web/index.html" target="_blank" rel="noopener noreferrer">Web’de dene <span aria-hidden="true"></span></a>
+      <button data-panel="app" class="getApp">Mobil uygulama yakında</button><button id="tour" aria-pressed="false" aria-label="Otomatik gezi"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5Q4 1 5.4 1.9L14 7.2Q15 8 14 8.8L5.4 14.1Q4 15 4 13.5Z"/><path d="M3 2h3.5v12H3zm6.5 0H13v12H9.5z"/></svg><span>Otomatik gezi</span></button>
       <button id="menu" aria-haspopup="dialog" aria-label="Bölüm menüsü"><span>Menü</span><i></i></button>
     </div>
   </header>
@@ -46,15 +48,15 @@
 <dialog id="chapters" aria-labelledby="chapTitle">
   <div class="dialogTop"><h2 id="chapTitle">Bölümler</h2><button aria-label="Menüyü kapat" class="close" autofocus></button></div>
   <nav aria-label="Bölüm seçimi"></nav>
-<div id="sections"><a class="webTry" href="./web/index.html" target="_blank" rel="noopener noreferrer">Web sürümünü deneyin</a></div></dialog>
+<div id="sections"><a class="webTry" href="./web/index.html" target="_blank" rel="noopener noreferrer">Web’de dene</a></div></dialog>
 <dialog id="about" aria-labelledby="aboutTitle">
 <div class="dialogTop"><h2 id="aboutTitle"></h2><button aria-label="Kapat" class="close" autofocus></button></div>
-<article id="mission"><h3>Misyonumuz</h3><p>Girişimcilerin, esnafın ve ev arayanların bir mahalleyi farklı açılardan değerlendirebilmesini amaçlıyoruz. Bunun için rekabeti, eksik hizmetleri, konut fiyatlarını ve günlük ihtiyaçlara erişimi aynı haritada buluşturan bir prototip geliştiriyoruz.</p><h3>Önerinin gerekçesi</h3><p>Bir konum önerirken hangi yerel gözlemlerin ve hangi verilerin etkili olduğunu göstermek istiyoruz. Bu sitedeki görseller ve senaryolar temsilidir. Canlı analiz yapılmaz.</p></article>
-<article id="vision"><h3>Vizyonumuz</h3><p>Herkesin yaşadığı ya da iş kuracağı mahalleyi anlayabildiği, konum kararlarını güvenilir bilgilerle verebildiği şehirler hayal ediyoruz.</p><h3>Mahallenin sesi</h3><p>Mahallelinin deneyimlerini kent verileriyle birlikte değerlendirerek bugün gözden kaçan ihtiyaçları görünür kılmak ve yer seçimlerini daha ölçülebilir, açıklanabilir ve erişilebilir hâle getirmek istiyoruz.</p></article>
-<article id="contact"><p>Bir adres seçin. Gmail’de alıcısı hazır bir e-posta açılır.</p></article>
-<article id="app"><a class="webTry" href="./web/index.html" target="_blank" rel="noopener noreferrer">Web sürümünü deneyin</a><p>Muhit mobil uygulaması yakında. Mağaza bağlantıları hazır olduğunda buradan ücretsiz indirebilirsiniz.</p></article>
-<section id="chat"><div role="log" aria-live="polite" id="log"><p>Merhaba, ben Muhit-tin. Muhit hakkında ne öğrenmek istersiniz?</p></div>
-<div id="suggest"><button>Muhit nedir?</button><button>Hangi veriler kullanılır?</button><button>İletişim</button></div>
-<form><input aria-label="Muhit hakkında soru" placeholder="Muhit hakkında sorun…" autocomplete="off" maxlength="240" required><button>Gönder</button></form><small>Yanıtlar hazır proje bilgilerinden gelir. Kişisel bilgi paylaşmayın.</small></section>
+<article id="mission"><h3>Misyonumuz</h3><p>İnsanların iş ve yaşam için yer seçerken ihtiyaç duyduğu şehir verilerini anlaşılır, karşılaştırılabilir önerilere dönüştürüyoruz.</p><h3>Öneriler nasıl oluşur?</h3><p>Yapay zekâ, yazdığın cümleden ne aradığını belirler. MUHİT, seçtiğin mesafedeki işletmeleri, okulları, parkları ve durakları ihtiyacına göre değerlendirir. Sonuç kartları her bölgenin neden öne çıktığını gösterir.</p></article>
+<article id="vision"><h3>Vizyonumuz</h3><p>Kentteki hizmetlerin nerede yoğunlaştığını ve hangi bölgelerde yeni hizmetlerin araştırılmaya değer olduğunu görünür kılarak daha dengeli şehirlerin planlanmasına katkı sunmak istiyoruz.</p><h3>Mahallenin sesi</h3><p>Sabah ve akşam aynı sokaktan geç. Esnafa teslimat araçlarının nerede durduğunu sor. Okul yolundaki geçitleri kontrol et, parka ve durağa yürüyüşünü zamanla. Gözlemlerini haritadaki önerilerle karşılaştır.</p></article>
+<article id="contact"><p>Bir adres seç. Gmail’de alıcısı hazır bir e-posta açılır.</p></article>
+<article id="app"><a class="webTry" href="./web/index.html" target="_blank" rel="noopener noreferrer">Web’de dene</a><p>MUHİT mobil uygulaması yakında. Şimdilik Konya’daki örnek bölgeleri web üzerinden karşılaştırabilirsin.</p></article>
+<section id="chat"><div role="log" aria-live="polite" id="log"><p>Merhaba, ben Muhit-tin. MUHİT’in nasıl çalıştığını, kimler için tasarlandığını veya uygulamayı nasıl deneyebileceğini anlatabilirim.</p></div>
+<div id="suggest"><button>Kimler için?</button><button>Nasıl çalışır?</button><button>Nasıl denerim?</button></div>
+<form><input aria-label="Muhit hakkında soru" placeholder="MUHİT hakkında sor…" autocomplete="off" maxlength="240" required><button>Gönder</button></form><small>Hazır yanıtlarla yardımcı oluyorum. Kişisel bilgi paylaşma.</small></section>
 </dialog>
 <script type="module" src="./src/main.js"></script></body></html>

@@ -1,7 +1,6 @@
 import { showcase } from './showcase'
 import { initPanels } from './panels'
 import { chapters } from './story'
-import { overlay } from './marks'
 
 const stillUrls = Array.from(
   { length: 6 },
@@ -20,12 +19,14 @@ const opening = $('#opening'),
   tour = $('#tour'),
   next = $('#next')
 const demo = $('#demo'),
-  devices = $('#devices')
-const preview = showcase(devices, demo)
-const fitClose = overlay(closing, true)
+  devices = $('#devices'),
+  finalCollage = $('#final-collage')
+const preview = showcase(devices, finalCollage, demo)
+const webButton = $('#header-web-link')
 const reduce = matchMedia('(prefers-reduced-motion: reduce)')
 const clamp = (n) => Math.max(0, Math.min(1, n))
 const ease = (n) => clamp(n) ** 2 * (3 - 2 * clamp(n))
+let sceneTime = 0
 let active = -1,
   pos = 0,
   maxScroll = 0,
@@ -55,22 +56,27 @@ function updateChapter(index) {
     name +
     '</div><h1>' +
     first +
-    '<em>' +
+    ' <em>' +
     second +
     '</em></h1>' +
     (body ? '<p>' + body + '</p>' : '') +
     (index === 0
-      ? '<button class="action" aria-haspopup="dialog">Örneği incele <b aria-hidden="true">→</b></button>'
+      ? '<div class="audience">İlk dükkânını açarken, yeni bir şube planlarken veya taşınırken hangi bölgeleri araştırmaya değer bulacağını gör.</div><button class="action" aria-haspopup="dialog">Örnek ekranları gör <b aria-hidden="true">→</b></button>'
       : '') +
     (index === end
-      ? '<button class="action" aria-haspopup="dialog">Ücretsiz indir <span aria-hidden="true"></span></button>'
+      ? '<div class="final-actions"><button class="action" aria-haspopup="dialog">Mobil uygulama yakında</button></div>'
       : '')
   if (index === 0)
     $('.action').onclick = () => {
       preview(0)
       openDialog(demo)
     }
-  if (index === end) $('.action').onclick = () => showInfo('app')
+  if (index === end) {
+    $('.action').onclick = () => showInfo('app')
+    const finalWebButton = webButton.cloneNode(true)
+    finalWebButton.removeAttribute('id')
+    $('.final-actions').prepend(finalWebButton)
+  }
   for (const nav of [$('#chapters nav')]) {
     nav.querySelector('[aria-current]')?.removeAttribute('aria-current')
     nav.children[index].setAttribute('aria-current', 'step')
@@ -197,18 +203,19 @@ function paint() {
     'translateY(-50%) scale(' + (1 + 0.13 * Math.min(p, 1)) + ')'
   closing.style.opacity = ease((p - 6.18) / 0.65)
   opening.style.transform = 'scale(' + (1 + 0.21 * Math.min(1, p)) + ')'
-  closing.style.transform = 'scale(' + (1 + 0.15 * clamp(7 - p)) + ')'
+  finalCollage.style.opacity = ease((p - 6.38) / 0.5)
+  finalCollage.style.setProperty('--collage-scale', 0.92 + 0.08 * ease((p - 6.38) / 0.62))
   const center = ease(p / 0.32) * ease((7 - p) / 0.17)
   canvas.style.opacity = center
   $('#reserve').style.opacity = center
-  if (city) city.draw(p, reduce.matches)
+  if (city) city.draw(p, reduce.matches, sceneTime)
   else
     stills.forEach((img, k) => {
       img.style.opacity = k ? ease((p - k - 0.24) / 0.52) : 1
     })
 }
 // A single normalized playhead controls natural scroll, scripted jumps and the tour.
-// Sleeping between inputs keeps the scene still while someone reads.
+// Street life runs on its own clock while the city is visible.
 function tick(now) {
   raf = 0
   if (document.hidden || modal()) return
@@ -239,12 +246,14 @@ function tick(now) {
         ? gap
         : gap * (1 - Math.exp(-dt * 15))
   }
+  const animate = city && !reduce.matches && pos > .18 && pos < 6.86
+  if (animate) sceneTime += dt
   if (dirty || pos !== lastPaint) {
     paint()
     lastPaint = pos
     dirty = false
-  }
-  if (auto || travel || Math.abs(current() - pos) > 0.00001) wake()
+  } else if (animate) city.draw(pos,false,sceneTime)
+  if (animate || auto || travel || Math.abs(current() - pos) > 0.00001) wake()
   else previous = 0
 }
 function wake() {
@@ -255,7 +264,6 @@ function resize() {
   if (maxScroll && Math.abs(max - maxScroll) > 1) setScroll((max * pos) / end)
   maxScroll = max
 
-  fitClose()
   city?.resize()
   dirty = true
   wake()

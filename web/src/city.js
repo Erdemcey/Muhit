@@ -1,3 +1,4 @@
+import { createLife } from './life'
 import * as T from 'three'
 import { buildDistrict } from './model'
 import { symbol } from './marks'
@@ -35,35 +36,35 @@ function orbit(p) {
 }
 const campus = [0, 10, 1],
   shop = [33, 3.6, 15],
-  home = [-28, 14, 5],
+  rival = [-28, 14, 5],
   school = [80, 11, 40]
 const layers = [
   [],
   [
     [campus, 'okul', 'Eğitim'],
-    [home, 'ev', 'Konut'],
+    [rival, 'dukkan', 'Rakip'],
     [shop, 'dukkan', 'İşletme'],
-    [[0, 3, 40], 'yorum', 'Yorumlar'],
+    [[0, 3, 40], 'yorum', 'Park'],
   ],
   [
     [campus, 'okul', 'Kampüs'],
     [[4, 1, 18], 'arama', 'Yaya yolu'],
-    [home, 'ev', 'Konut'],
+    [rival, 'dukkan', 'Rakip'],
   ],
-  [[shop, 'yorum', '“Yakında bir kafe olsa…”']],
+  [[shop, 'yorum', 'Yakındaki kafeler']],
   [
-    [[14, 1, 20], 'kafe', 'Kafe ihtiyacı'],
+    [[14, 1, 15], 'kafe', 'Talep riski'],
     [campus, 'okul', 'Kampüs'],
     [shop, 'dukkan', 'Dükkân'],
   ],
   [
-    [shop, 'a', 'A noktası'],
-    [[47, 3.5, 15], 'b', 'B noktası'],
+    [shop, 'a', '78,2 / 100'],
+    [[47, 3.5, 15], 'b', '63,4 / 100'],
   ],
   [
     [school, 'okul', 'Okul'],
-    [[47, 3.7, 15], 'dukkan', 'Kırtasiye'],
-    [[113, 11, 34], 'ev', 'Ev'],
+    [[47, 3.7, 15], 'dukkan', 'Aday 1'],
+    [[113, 11, 34], 'dukkan', 'Aday 2'],
   ],
   [],
 ]
@@ -83,6 +84,7 @@ export function createCity(canvas, container) {
   sun.position.set(24, 17, -20)
   scene.add(sun)
   const { material, blur, texture } = buildDistrict(scene)
+  const life = createLife(scene,blur)
   let portrait,
     ratio,
     fx,
@@ -98,7 +100,7 @@ export function createCity(canvas, container) {
     w = innerWidth
     h = innerHeight
     portrait = matchMedia('(max-width:760px) and (orientation:portrait), (max-aspect-ratio:3/4)').matches
-    ratio = Math.min(Math.max(devicePixelRatio,1.25), 2.25, Math.sqrt(5200000 / (w * h)))
+    ratio = Math.min(Math.max(devicePixelRatio,1.25), 2.25, Math.sqrt(3200000 / (w * h)))
     renderer.setPixelRatio(ratio)
     renderer.setSize(w, h, false)
     material.uniforms.scale.value = h * ratio * 1.14
@@ -148,6 +150,7 @@ export function createCity(canvas, container) {
       dot.position.set(...xyz)
       for (const r of [10, 18]) {
         const hoop = add(new T.RingGeometry(width * r, width * (r + 1.3), 48), color, 0.85)
+        hoop.userData.pulse = r
         hoop.position.set(...xyz)
         hoop.rotation.x = -Math.PI / 2
       }
@@ -165,8 +168,20 @@ export function createCity(canvas, container) {
       for (let j = 0; j < 3; j++) link([29 + j * 4, 1, 16], [33, 5.7, 15], 3, 0.025, mint)
     }
   }
-  function draw(progress, reduced) {
-    if (progress === prev) return
+  function render(t,p) {
+    life(t)
+    for (const m of group.children) {
+      const {track,pulse} = m.userData
+      if (track) track.getPoint((p * 2.2 + t * .24) % 1, m.position)
+      if (pulse) m.scale.setScalar(1 + .16 * Math.sin(t*3 - pulse*.25))
+    }
+    renderer.render(scene,camera)
+  }
+  function draw(progress, reduced, t) {
+    if (progress === prev) {
+      if (!reduced && progress>.18 && progress<6.86) render(t,progress)
+      return
+    }
     prev = progress
     // Keep a frame ready beneath the opening while the visitor is reading.
     if (progress > 6.86 || (progress < 0.18 && index === 0)) {
@@ -196,7 +211,7 @@ export function createCity(canvas, container) {
     container.style.opacity = alpha
     group.children.forEach((m) => {
       m.material.opacity = m.userData.alpha * alpha
-      if (m.userData.track) m.position.copy(m.userData.track.getPoint((p * 2.2) % 1))
+
     })
     const occupied = []
     layers[i].forEach(([coords], k) => {
@@ -219,11 +234,11 @@ export function createCity(canvas, container) {
       el.style.translate = u+'px '+v+'px'
       if (i === 3) {
         const label = el.querySelector('span')
-        const content = p > 3.08 && !reduced ? 'Kafe · Yakınlık ihtiyacı' : '“Yakında bir kafe olsa…”'
+        const content = p > 3.08 && !reduced ? 'Kafe · Rekabet' : 'Yakındaki kafeler'
         if (label.textContent !== content) label.textContent = content
       }
     })
-    renderer.render(scene, camera)
+    render(t,p)
   }
   function dispose() {
     reset()

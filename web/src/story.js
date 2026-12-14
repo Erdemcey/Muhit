@@ -1,50 +1,10 @@
 export const chapters = [
-  [
-    'Konum analizi',
-    'İş fikrin için',
-    'doğru muhit.',
-    'İş fikrini ve kira bütçeni Muhit-tin’e anlat. Rakiplerini haritada gör, mahalleleri karşılaştır ve hangi dükkânı yerinde inceleyeceğine karar ver.',
-  ],
-  [
-    'Veri',
-    'Bir haritadan',
-    'daha fazlası.',
-    'Harita bir dükkânın yerini gösterir. Aynı bölgede kaç benzer işletme var? Yakında hangi okullar bulunuyor? Muhit bu bilgileri konut fiyatları ve kullanıcı yorumlarıyla bir araya getirmeyi hedefliyor.',
-  ],
-  [
-    'Bağlam',
-    'Bir yerin ruhu,',
-    'yaşayanlarında.',
-    'Bir kampüsün varlığı, çevrede kimlerin yaşadığını ya da neye ihtiyaç duyduğunu tek başına göstermez. Kiralar, yürüme yolları ve mahallelinin deneyimleri bu resmi tamamlar.',
-  ],
-  [
-    'Sinyal',
-    'Şehrin sesini',
-    'duymak.',
-    'Bir esnaf, mahallesinde eksikliğini hissettiği bir hizmeti paylaşabilir. Yapay zekâ, bu gözlemleri ve yorumları yer, hizmet türü ve ihtiyaç gibi başlıklara ayırarak karşılaştırılabilir hâle getirecek.',
-  ],
-  [
-    'Fırsat',
-    'Eksik olanı',
-    'görebilmek.',
-    '',
-  ],
-  [
-    'Girişim',
-    'Doğru fikir.',
-    'Doğru sokak.',
-    'İlk dükkânınız ya da yeni şubeniz için iki yer arasında kaldınız. Muhit, yakınınızdaki rakipleri ve karşılanmayan ihtiyaçları kıyaslayarak hangi işin nerede uygun olabileceğini açıklamayı hedefliyor.',
-  ],
-  [
-    'Yaşam',
-    'Bir mahalle.',
-    'Bir hayat.',
-    'Okula yürüyerek gidilebilir mi? Yol üzerinde bir kırtasiye, eve yakın bir market var mı? Ev arayan aileler için bütçelerine ve günlük rutinlerine uyan mahalleler önermeyi amaçlıyoruz.',
-  ],
-  [
-    'Gelecek',
-    'Şehri anla.',
-    'Geleceği kur.',
-    'Hackathon hedefimiz, konum önerilerinin gerekçelerini gösteren ilk prototipi 12 saatte geliştirmek. Muhit ile mahalleleri hem web üzerinden hem de mobil uygulamadan keşfedebilmenizi istiyoruz.',
-  ],
+  ['İş yeri ve mahalle seçimi','İşin ve yaşamın için','doğru muhiti keşfet','Şehrini seç, ihtiyacını anlat. MUHİT sana uygun bölgeleri haritada karşılaştırsın ve her önerinin nedenini göstersin.'],
+  ['İhtiyacını anlat','Şehrini seç,','ihtiyacını anlat','“Konya’da üniversiteye yakın bir kafe açmak istiyorum” ya da “Çocuğumun okuluna ve parka yakın bir mahalle arıyorum” diye yaz. Yapay zekâ, metninden işletme türünü veya günlük önceliklerini belirler.'],
+  ['Çevre analizi','Yakın çevreyi','istediğin ölçekte incele','400 m, 800 m veya 1,5 km seç. Haritadaki çember değiştikçe MUHİT, içindeki okulları, parkları, durakları ve ihtiyacınla ilgili diğer noktaları yeniden değerlendirir.'],
+  ['Rekabet ve ihtiyaç','Rekabeti ve hizmet','ihtiyacını karşılaştır','Yeni bir şube için benzer işletmelerin nerede yoğunlaştığına bak. Yakındaki okulları, kampüsleri ve diğer hizmetleri de hesaba katarak araştırmaya değer sokakları seç.'],
+  ['Fırsatlar ve riskler','Fırsatları ve riskleri','birlikte gör','Kampüs yakınındaki kafene öğrenciler uğrayabilir, ama tatilde sokak sakinleşebilir. Fırın açacaksan teslimat aracının yanaşabileceği bir yer ara ve açılış koşullarını belediyeden doğrula.'],
+  ['Önerinin gerekçesi','Her önerinin','nedenini öğren','Haritada bir bölge seç. Sonuç kartında 100 üzerinden verilen puanı nelerin etkilediğini gör. Kafe için kampüse yakınlık ve rakip sayısı, ailen için okula ve parka erişim öne çıkabilir.'],
+  ['Taşınmaz adayları','Uygun taşınmaz','adaylarını incele','Bütçene ve kullanım amacına uyan bir yer bulunursa kaynağını incele. MUHİT, fiyatı, adresi ve kullanım koşullarını doğrulayabildiği ölçüde gösterir. Yaklaşık konumu yerinde kontrol et.'],
+  ['Yerinde inceleme','Yerinde inceleyeceğin','bölgeleri belirle','Önerileri yan yana karşılaştır, ilk hangi sokağa gideceğini seç. Dükkânın önünden farklı saatlerde kaç kişi geçtiğine bak veya okul yolunu ailenle yürü.'],
 ]

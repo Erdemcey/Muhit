@@ -39,7 +39,7 @@ const licenses = fs
   .map((n) => read('dist/lisanslar/' + n))
   .join('\n')
 const html = read('index.html')
-  .replaceAll('./web/index.html','about:blank')
+  .replaceAll('./web/index.html','./public/web/index.html')
   .replace(/<link rel="preload".*?>/, '')
   .replace(
     /(?:href|src)="\.\/(.*?\.(?:svg|webp))"/g,
