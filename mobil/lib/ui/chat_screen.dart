@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import '../widgets/muhit_header.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:intl/intl.dart';
 
@@ -374,6 +376,7 @@ class _ChatScreenState extends State<ChatScreen> {
     return Scaffold(
       backgroundColor: AppColors.background,
       body: SafeArea(
+        top: false,
         child: Column(
           children: [
             _buildHeader(),
@@ -413,63 +416,13 @@ class _ChatScreenState extends State<ChatScreen> {
   }
 
   Widget _buildHeader() {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
-      decoration: const BoxDecoration(
-        color: AppColors.surface,
-        border: Border(bottom: BorderSide(color: AppColors.border)),
-      ),
-      child: Row(
-        children: [
-          Container(
-            width: 44,
-            height: 44,
-            decoration: BoxDecoration(
-              color: AppColors.primary,
-              borderRadius: BorderRadius.circular(14),
-            ),
-            child: const Icon(
-              LucideIcons.mapPin,
-              color: Colors.white,
-              size: 24,
-            ),
-          ),
-
-          const SizedBox(width: 12),
-
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  'MUHİT-TİN',
-                  style: AppTextStyles.sectionTitle.copyWith(
-                    fontWeight: FontWeight.w700,
-                    letterSpacing: 0.5,
-                  ),
-                ),
-                const SizedBox(height: 2),
-                Text(
-                  _messages.isEmpty
-                      ? 'Konum analiz asistanı'
-                      : '${_cityController.text} • '
-                            '${_radiusLabel(_radius)}',
-                  style: AppTextStyles.helper,
-                ),
-              ],
-            ),
-          ),
-
-          IconButton(
-            onPressed: _newChat,
-            tooltip: 'Yeni sohbet',
-            icon: const Icon(
-              LucideIcons.squarePen,
-              color: AppColors.primary,
-              size: 23,
-            ),
-          ),
-        ],
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: SystemUiOverlayStyle.light,
+      child: MuhitHeader(
+        subtitle: _messages.isEmpty
+            ? 'Konum analiz asistanı'
+            : '${_cityController.text} • ${_radiusLabel(_radius)}',
+        onNewChat: _newChat,
       ),
     );
   }
@@ -478,41 +431,7 @@ class _ChatScreenState extends State<ChatScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const SizedBox(height: 12),
-
-        Container(
-          width: 54,
-          height: 54,
-          decoration: BoxDecoration(
-            color: AppColors.primarySubtle,
-            borderRadius: BorderRadius.circular(18),
-          ),
-          child: const Icon(
-            LucideIcons.sparkles,
-            color: AppColors.primary,
-            size: 27,
-          ),
-        ),
-
-        const SizedBox(height: 18),
-
-        Text(
-          'Bugün hangi fırsatı\nkeşfedelim?',
-          style: AppTextStyles.pageTitle,
-        ),
-
-        const SizedBox(height: 10),
-
-        Text(
-          'İş fikrini veya yaşam tercihlerini anlat. '
-          'Sana uygun bölgeleri birlikte keşfedelim.',
-          style: AppTextStyles.body.copyWith(
-            color: AppColors.textSecondary,
-            height: 1.5,
-          ),
-        ),
-
-        const SizedBox(height: 24),
+        const MuhitWelcome(),
 
         Text('Araştırılacak şehir', style: AppTextStyles.label),
 
