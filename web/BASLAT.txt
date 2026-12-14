@@ -1,0 +1,5 @@
+Arşivin tamamını çıkar. Uygulama için Baslat.html, proje sunumu için Muhit.html dosyasını aç.
+Uygulama klasörü public/web içinde. İlçe karşılaştırması ve finansal simülasyon çevrimdışı çalışır.
+Bölge analizi için metin, şehir ve filtreler mobil uygulamanın MUHİT servisine gönderilir. Kişisel bilgi yazma.
+Harita Esri World Topographic Map üzerinden yüklenir. Analizler, ilanlar ve harita internet bağlantısı gerektirir.
+Sonuçlar veri kapsamına bağlıdır. İlanların durumunu ve ruhsat koşullarını kaynağından doğrula.
