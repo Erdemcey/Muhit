@@ -1,17 +1,18 @@
 import 'package:flutter/material.dart';
 
 abstract final class AppColors {
-  // Ana renkler
-  static const Color primary = Color(0xFF0F766E);
-  static const Color primaryPressed = Color(0xFF115E59);
-  static const Color primarySubtle = Color(0xFFF0FDFA);
+  // MUHİT marka renkleri
+  static const Color brand = Color(0xFF102E35);
+  static const Color primary = Color(0xFF006754);
+  static const Color primaryPressed = Color(0xFF004D40);
+  static const Color primarySubtle = Color(0xFFE8F5F1);
 
-  // Arka plan ve kartlar
+  // Arka planlar
   static const Color background = Color(0xFFF8FAFC);
   static const Color surface = Color(0xFFFFFFFF);
 
   // Metin renkleri
-  static const Color textPrimary = Color(0xFF0F172A);
+  static const Color textPrimary = Color(0xFF102E35);
   static const Color textSecondary = Color(0xFF475569);
 
   // Kenarlıklar
@@ -26,7 +27,7 @@ abstract final class AppColors {
 
   // Durum arka planları
   static const Color successSubtle = Color(0xFFF0FDF4);
-  static const Color warningSubtle = Color(0xFFFFFBEB);
+  static const Color warningSubtle = Color(0xFFFFF7ED);
   static const Color errorSubtle = Color(0xFFFEF2F2);
   static const Color infoSubtle = Color(0xFFEFF6FF);
 
@@ -39,16 +40,32 @@ abstract final class AppColors {
   static const Color onPrimary = Color(0xFFFFFFFF);
   static const Color onError = Color(0xFFFFFFFF);
 
-  // Modal ve panel arka planı
-  static const Color overlay = Color(0x660F172A);
+  // Panel arka planı
+  static const Color overlay = Color(0x66102E35);
 
-  // Harita fırsat yoğunluğu renkleri
+  // Harita işaretçileri
+  static const Color recommendedPin = Color(0xFF006754);
+  static const Color competitorPin = Color(0xFFF97316);
+  static const Color propertyPin = Color(0xFF7C3AED);
+
+  // 800 metrelik analiz alanı
+  static const Color selectedArea = Color(0x1F006754);
+  static const Color analysisCircle = Color(0xFF006754);
+
+  // Sohbet ekranı
+  static const Color userMessage = Color(0xFF006754);
+  static const Color assistantMessage = Color(0xFFFFFFFF);
+  static const Color chatBackground = Color(0xFFF8FAFC);
+
+  // Analiz kartları
+  static const Color opportunity = Color(0xFF006754);
+  static const Color risk = Color(0xFFB45309);
+  static const Color property = Color(0xFF7C3AED);
+
+  // Yoğunluk haritası
   static const Color heatmapLow = Color(0xFFCCFBF1);
   static const Color heatmapMediumLow = Color(0xFF5EEAD4);
   static const Color heatmapMedium = Color(0xFF14B8A6);
-  static const Color heatmapMediumHigh = Color(0xFF0F766E);
-  static const Color heatmapHigh = Color(0xFF134E4A);
-
-  // Seçili analiz alanı
-  static const Color selectedArea = Color(0x1F0F766E);
+  static const Color heatmapMediumHigh = Color(0xFF006754);
+  static const Color heatmapHigh = Color(0xFF102E35);
 }
