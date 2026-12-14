@@ -158,8 +158,6 @@ class _ChatScreenState extends State<ChatScreen> {
         setState(() {
           _isLoading = false;
         });
-
-        _scrollToBottom();
       }
     }
   }
@@ -171,8 +169,22 @@ class _ChatScreenState extends State<ChatScreen> {
       return;
     }
 
+    // Kullanıcının ilk isteğini koruyoruz.
     final request = Map<String, dynamic>.from(_lastRequest!);
 
+    // Mevcut seçim seçeneklerini saklıyoruz.
+    final rawOptions = _question?['options'];
+
+    final options = rawOptions is List
+        ? rawOptions.whereType<Map<String, dynamic>>().toList()
+        : <Map<String, dynamic>>[];
+
+    // Seçilmeyen sektörleri belirliyoruz.
+    final alternativeOptions = options.where((option) {
+      return option['id'] != null && option['id'].toString() != id;
+    }).toList();
+
+    // Seçilen alanı isteğe ekliyoruz.
     request[field] = id;
 
     if (field == 'city') {
@@ -181,9 +193,53 @@ class _ChatScreenState extends State<ChatScreen> {
 
     setState(() {
       _messages.add({'isUser': true, 'text': label});
+
+      _question = null;
     });
 
+    // Erdem'in backend servisine isteği gönderiyoruz.
     await _analyze(request);
+
+    if (!mounted) return;
+
+    // Hata oluştuysa alternatif gösterme.
+    if (_error != null) return;
+
+    // Backend başka bir soru sorduysa onu koru.
+    if (_question != null) return;
+
+    if (_messages.isEmpty) return;
+
+    final lastResponse = _messages.last['data'];
+
+    if (lastResponse is! Map) return;
+
+    final status = lastResponse['status'];
+
+    if (status != 'ok' && status != 'insufficient_data') {
+      return;
+    }
+
+    // Diğer sektörleri ek analiz seçeneği olarak sun.
+    if (field == 'sector' && alternativeOptions.isNotEmpty) {
+      setState(() {
+        _question = {
+          'field': 'sector',
+          'options': alternativeOptions.map((option) {
+            final sectorLabel =
+                option['originalLabel']?.toString() ??
+                option['label']?.toString() ??
+                '';
+
+            return {
+              'id': option['id'],
+              'label': '$sectorLabel için de analiz yap',
+              'originalLabel': sectorLabel,
+            };
+          }).toList(),
+        };
+      });
+    }
   }
 
   @override
