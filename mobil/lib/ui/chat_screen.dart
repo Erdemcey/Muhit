@@ -6,6 +6,7 @@ import '../theme/app_text_styles.dart';
 import '../services/muhit_api.dart';
 import '../widgets/area_card.dart';
 import '../widgets/competitor_map.dart';
+import '../widgets/property_card.dart';
 
 class ChatScreen extends StatefulWidget {
   const ChatScreen({super.key});
@@ -461,7 +462,27 @@ class _ChatScreenState extends State<ChatScreen> {
                     .take(3)
                     .toList()
               : <Map<String, dynamic>>[];
+          // Aynı ildeki diğer taşınmaz adayları
+          final otherProperties = data is Map && data['otherProperties'] is List
+              ? (data['otherProperties'] as List)
+                    .whereType<Map<String, dynamic>>()
+                    .toList()
+              : <Map<String, dynamic>>[];
 
+          // Seçilen bölgenin kimliği
+          final selectedLocationId =
+              selectedIndex >= 0 && selectedIndex < locations.length
+              ? locations[selectedIndex]['id']?.toString()
+              : null;
+
+          // Yalnızca seçilen bölgeye ait taşınmazlar
+          final selectedProperties = properties.where((property) {
+            final locationId = property['locationId']?.toString();
+
+            return selectedLocationId != null &&
+                selectedLocationId.isNotEmpty &&
+                locationId == selectedLocationId;
+          }).toList();
           return Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -598,7 +619,186 @@ class _ChatScreenState extends State<ChatScreen> {
                 ),
 
                 const SizedBox(height: 16),
-                // Gerçek bölge kartları
+
+                // SEÇİLEN BÖLGEDEKİ TAŞINMAZLAR
+                const SizedBox(height: 8),
+
+                Row(
+                  children: [
+                    Container(
+                      width: 40,
+                      height: 40,
+                      decoration: BoxDecoration(
+                        color: AppColors.property.withValues(alpha: 0.10),
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      child: const Icon(
+                        LucideIcons.building2,
+                        color: AppColors.property,
+                        size: 22,
+                      ),
+                    ),
+
+                    const SizedBox(width: 12),
+
+                    Expanded(
+                      child: Text(
+                        'Eşleşen taşınmazlar',
+                        style: AppTextStyles.cardTitle,
+                      ),
+                    ),
+
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 12,
+                        vertical: 6,
+                      ),
+                      decoration: BoxDecoration(
+                        color: AppColors.property.withValues(alpha: 0.10),
+                        borderRadius: BorderRadius.circular(20),
+                      ),
+                      child: Text(
+                        '${selectedProperties.length}',
+                        style: AppTextStyles.label.copyWith(
+                          color: AppColors.property,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+
+                const SizedBox(height: 12),
+
+                if (selectedProperties.isNotEmpty) ...[
+                  ...selectedProperties.map(
+                    (property) => PropertyCard(property: property),
+                  ),
+                ] else ...[
+                  Container(
+                    width: double.infinity,
+                    padding: const EdgeInsets.all(20),
+                    decoration: BoxDecoration(
+                      color: AppColors.surface,
+                      borderRadius: BorderRadius.circular(16),
+                      border: Border.all(color: AppColors.border),
+                    ),
+                    child: Column(
+                      children: [
+                        const Icon(
+                          LucideIcons.building2,
+                          color: AppColors.textSecondary,
+                          size: 32,
+                        ),
+
+                        const SizedBox(height: 12),
+
+                        Text(
+                          'Uygun ilan bulunamadı',
+                          style: AppTextStyles.label.copyWith(
+                            fontWeight: FontWeight.w600,
+                          ),
+                          textAlign: TextAlign.center,
+                        ),
+
+                        const SizedBox(height: 6),
+
+                        Text(
+                          'Seçilen bölgeyle eşleşen bir taşınmaz '
+                          'kaydı bulunmuyor. Diğer bölgeleri inceleyebilirsin.',
+                          style: AppTextStyles.helper,
+                          textAlign: TextAlign.center,
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+
+                // AYNI İLDEKİ DİĞER ADAYLAR
+                if (otherProperties.isNotEmpty) ...[
+                  const SizedBox(height: 20),
+
+                  Container(
+                    decoration: BoxDecoration(
+                      color: AppColors.surface,
+                      borderRadius: BorderRadius.circular(16),
+                      border: Border.all(color: AppColors.border),
+                    ),
+                    child: Theme(
+                      data: Theme.of(
+                        context,
+                      ).copyWith(dividerColor: Colors.transparent),
+                      child: ExpansionTile(
+                        tilePadding: const EdgeInsets.symmetric(
+                          horizontal: 16,
+                          vertical: 6,
+                        ),
+                        childrenPadding: const EdgeInsets.all(12),
+
+                        leading: const Icon(
+                          LucideIcons.building2,
+                          color: AppColors.property,
+                        ),
+
+                        title: Text(
+                          'Aynı ildeki diğer adaylar',
+                          style: AppTextStyles.label.copyWith(
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+
+                        subtitle: Text(
+                          '${otherProperties.length} alternatif ilan',
+                          style: AppTextStyles.helper,
+                        ),
+
+                        children: [
+                          Container(
+                            padding: const EdgeInsets.all(12),
+                            margin: const EdgeInsets.only(bottom: 12),
+                            decoration: BoxDecoration(
+                              color: AppColors.infoSubtle,
+                              borderRadius: BorderRadius.circular(12),
+                            ),
+                            child: Text(
+                              'Bu ilanların seçilen 800 metrelik analiz '
+                              'alanında olduğu doğrulanmamıştır.',
+                              style: AppTextStyles.helper,
+                            ),
+                          ),
+
+                          ...otherProperties.map(
+                            (property) => PropertyCard(property: property),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ],
+
+                const SizedBox(height: 24),
+
+                // BÖLGE ANALİZLERİ BAŞLIĞI
+                Row(
+                  children: [
+                    const Icon(
+                      LucideIcons.chartColumn,
+                      color: AppColors.primary,
+                      size: 22,
+                    ),
+
+                    const SizedBox(width: 10),
+
+                    Expanded(
+                      child: Text(
+                        'Detaylı bölge analizleri',
+                        style: AppTextStyles.cardTitle,
+                      ),
+                    ),
+                  ],
+                ),
+
+                const SizedBox(height: 16),
                 // Gerçek bölge kartları
                 ...locations.asMap().entries.map(
                   (entry) => AreaCard(
